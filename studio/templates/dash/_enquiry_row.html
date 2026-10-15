@@ -1,0 +1,7 @@
+{% load bs %}{% if done %}<div class="line swap done"><span class="grow"><b>{{ b.client_name }}</b><small>Marked {{ b.get_status_display|lower }}. <a href="{% url 'booking_edit' b.pk %}">Add cost and advance</a></small></span></div>
+{% else %}<div class="line" id="enq-{{ b.pk }}">
+  <span class="datechip"><b>{{ b.event_date|bs_day }}</b>{{ b.event_date|bs_mon }}</span>
+  <span class="grow"><b>{{ b.client_name }}</b><small>{{ b.event_date|bs_short }} ({{ b.event_date|ad }}) · {{ b.get_event_type_display }} · {{ b.phone }} · {{ b.location }}</small></span>
+  <button class="btn tiny primary" hx-post="{% url 'booking_status' b.pk 'confirmed' %}" hx-target="#enq-{{ b.pk }}" hx-swap="outerHTML">Confirm</button>
+  <button class="btn tiny" hx-post="{% url 'booking_status' b.pk 'cancelled' %}" hx-target="#enq-{{ b.pk }}" hx-swap="outerHTML">Decline</button>
+</div>{% endif %}

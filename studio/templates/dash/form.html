@@ -1,0 +1,34 @@
+{% extends "dash/base.html" %}{% load rc %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker"><a href="{% url cancel %}">← Back</a></p><h1>{{ title }}</h1></div>
+  {% if is_booking and obj %}<a class="btn" href="{% url 'booking_bill' obj.pk %}" target="_blank" rel="noopener">Print bill</a>{% endif %}
+</header>
+{% if hint %}<p class="mute rise">{{ hint }}</p>{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="card form rise" style="--d:80ms" {% if is_booking %}data-prices='{% for k, v in prices.items %}{{ k }}:{{ v }}{% if not forloop.last %},{% endif %}{% endfor %}'{% endif %}>
+  {% csrf_token %}
+  {% if pkgdata %}{{ pkgdata|json_script:"pkgdata" }}{% endif %}
+  {% if form.non_field_errors %}<p class="error full">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+  {% for f in form %}
+  <label class="field{% if f.errors %} bad{% endif %} f-{{ f.name }}">
+    <span>{{ f.label }}</span>
+    {{ f }}
+    {% if f.help_text %}<small>{{ f.help_text }}</small>{% endif %}
+    {% for e in f.errors %}<em>{{ e }}</em>{% endfor %}
+  </label>
+  {% if f.name == "event_date" %}<div id="conflict" class="full"></div>{% endif %}
+  {% endfor %}
+  {% if is_booking %}<div class="balance full"><span>Balance due on the day</span><b id="balance">Rs 0</b></div>{% endif %}
+  <div class="actions full">
+    <button class="btn primary" type="submit">Save</button>
+    <a class="btn" href="{% url cancel %}">Cancel</a>
+  </div>
+</form>
+
+{% if is_booking and obj %}
+<form method="post" action="{% url 'booking_delete' obj.pk %}" class="danger rise" data-confirm="Delete this booking for good?">
+  {% csrf_token %}<button class="btn tiny red" type="submit">Delete booking</button>
+</form>{% endif %}
+{% endblock %}

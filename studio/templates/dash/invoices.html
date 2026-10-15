@@ -1,0 +1,26 @@
+{% extends "dash/base.html" %}{% load bs rc %}
+{% block title %}Business bills{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker">Social media management, ads, reels and websites</p><h1>Business bills</h1></div>
+  <a class="btn primary" href="{% url 'invoice_new' %}">New bill</a>
+</header>
+<section class="card flush rise" style="--d:80ms">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Bill no.</th><th>Business</th><th>Period</th><th class="r">Total</th><th class="r">Received</th><th class="r">Balance</th><th></th></tr></thead>
+    <tbody>
+    {% for i in rows %}<tr>
+      <td class="nowrap"><b>{{ i.number }}</b><small>{{ i.issued|bs_short }} · {{ i.issued|ad }}</small></td>
+      <td><b>{{ i.business_name }}</b><small>{{ i.client_name }}</small></td>
+      <td class="nowrap">{% if i.period_start %}{{ i.period_start|bs_short }} to {{ i.period_end|bs_short }}{% else %}—{% endif %}</td>
+      <td class="r num">{{ i.total|npr }}</td>
+      <td class="r num">{{ i.paid|npr }}</td>
+      <td class="r num {% if i.balance %}owe{% endif %}">{{ i.balance|npr }}</td>
+      <td class="r nowrap"><a class="btn tiny" href="{% url 'invoice_bill' i.pk %}" target="_blank" rel="noopener">Print bill</a> <a class="btn tiny" href="{% url 'invoice_detail' i.pk %}">Open</a></td>
+    </tr>{% empty %}<tr><td colspan="7" class="empty">No business bills yet. Create one for a monthly social media client.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

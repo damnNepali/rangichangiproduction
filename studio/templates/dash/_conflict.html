@@ -1,0 +1,4 @@
+{% load bs %}{% if others %}<div class="notice swap {% if full %}warn{% endif %}">
+  <b>{% if full %}{{ day|bs }} ({{ day|ad }}) is already booked.{% else %}Also on {{ day|bs }} ({{ day|ad }}):{% endif %}</b>
+  {% for b in others %}<span>{{ b.event_name }} · {{ b.location }}{% if b.start_time %} · {{ b.start_time|time:"g:i A" }}{% endif %} <i class="pill {{ b.status }}">{{ b.get_status_display }}</i></span>{% endfor %}
+</div>{% else %}<div class="notice swap ok"><b>{{ day|bs }} ({{ day|ad }}) is free.</b></div>{% endif %}

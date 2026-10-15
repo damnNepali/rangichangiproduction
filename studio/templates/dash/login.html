@@ -1,0 +1,25 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio login · {{ studio.name }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="{% static 'css/dash.css' %}">
+</head>
+<body class="login">
+  <form method="post" class="login-card rise">
+    {% csrf_token %}
+    <img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}">
+    <h1>Studio</h1>
+    <p class="mute">Sign in to manage bookings, bills and the website.</p>
+    {% if form.errors %}<p class="error">That username and password did not match.</p>{% endif %}
+    <label class="field"><span>Username</span>{{ form.username }}</label>
+    <label class="field"><span>Password</span>{{ form.password }}</label>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn primary wide" type="submit">Sign in</button>
+    <a class="mute small" href="{% url 'home' %}">← Back to website</a>
+  </form>
+</body>
+</html>

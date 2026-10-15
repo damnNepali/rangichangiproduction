@@ -1,0 +1,43 @@
+/* A4 bill. Prints clean: the grey page and the top bar disappear on paper. */
+@page{size:A4;margin:14mm}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#1d1d1f;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Hanken Grotesk","Segoe UI",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,p,dl,dd,ul{margin:0}
+.bar{max-width:210mm;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.bar a{color:#0071e3;text-decoration:none}
+.bar button{font:600 14px inherit;font-family:inherit;background:#0071e3;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.bill{background:#fff;max-width:210mm;min-height:270mm;margin:14px auto 40px;padding:16mm;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:26px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:18px;border-bottom:4px solid;border-image:linear-gradient(90deg,#e8452c,#f59a1b,#f6cf2f,#3fae5a,#2a9fd6,#7a4fc4,#d93a8a) 1}
+header img{width:150px;height:auto}
+.from{text-align:right;display:grid;color:#6e6e73;font-size:13px}
+.from b{color:#1d1d1f;font-size:16px}
+.title{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.title h1{font-size:34px;letter-spacing:-.03em;line-height:1}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px}
+dt{color:#6e6e73}
+dd{font-weight:600}
+.title dd{text-align:right;font-variant-numeric:tabular-nums}
+.parties{display:grid;grid-template-columns:1fr 1.3fr;gap:28px}
+.parties h2{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#6e6e73;font-weight:600;margin-bottom:6px}
+.parties .name{font-size:17px;font-weight:700}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6e6e73;text-align:left;padding:9px 10px;background:#f5f5f7}
+td{padding:12px 10px;border-bottom:1px solid #e3e3e8;vertical-align:top;font-variant-numeric:tabular-nums}
+td ul{padding-left:16px;color:#6e6e73;font-size:13px;margin-top:4px}
+.r{text-align:right;white-space:nowrap}
+.totals{align-self:flex-end;width:min(300px,100%);display:grid;gap:6px}
+.totals p{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.totals span{color:#6e6e73}
+.totals .due{margin-top:6px;padding:12px 14px;background:#1d1d1f;color:#fff;border-radius:10px;font-size:17px}
+.totals .due span{color:#d2d2d7}
+.terms{color:#6e6e73;font-size:13px}
+footer{margin-top:auto;display:flex;justify-content:space-between;gap:40px;padding-top:50px;color:#6e6e73;font-size:13px}
+footer div{flex:1;max-width:220px;text-align:center}
+footer span{display:block;border-top:1px solid #1d1d1f;margin-bottom:6px}
+.thanks{text-align:center;color:#6e6e73;font-size:13px}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .bill{box-shadow:none;margin:0;padding:0;max-width:none;min-height:265mm;border-radius:0}
+}
+@media (max-width:600px){.bill{padding:22px}.parties{grid-template-columns:1fr}.title{flex-direction:column;align-items:flex-start}}

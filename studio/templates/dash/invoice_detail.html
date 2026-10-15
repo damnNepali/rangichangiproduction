@@ -1,0 +1,20 @@
+{% extends "dash/base.html" %}{% load bs %}
+{% block title %}{{ inv.number }}{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker"><a href="{% url 'invoices' %}">← Business bills</a> · {{ inv.number }}</p><h1>{{ inv.business_name }}</h1></div>
+  <div class="row">
+    <a class="btn" href="{% url 'invoice_edit' inv.pk %}">Edit details</a>
+    <a class="btn primary" href="{% url 'invoice_bill' inv.pk %}" target="_blank" rel="noopener">Print bill</a>
+  </div>
+</header>
+<p class="mute rise">{{ inv.client_name }}{% if inv.phone %} · {{ inv.phone }}{% endif %}{% if inv.address %} · {{ inv.address }}{% endif %}{% if inv.period_start %} · Service period {{ inv.period_start|bs_short }} to {{ inv.period_end|bs_short }}{% endif %}</p>
+
+<section class="card flush rise" style="--d:80ms">
+  {% include "dash/_invoice_items.html" %}
+</section>
+
+<form method="post" action="{% url 'invoice_delete' inv.pk %}" class="danger rise" data-confirm="Delete this bill for good?">
+  {% csrf_token %}<button class="btn tiny red" type="submit">Delete bill</button>
+</form>
+{% endblock %}

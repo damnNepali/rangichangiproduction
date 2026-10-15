@@ -1,0 +1,20 @@
+{% load bs %}<div id="ievents" class="swap">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Ceremony</th><th>Date</th><th>Time</th><th>Venue</th><th></th></tr></thead>
+    <tbody>
+    {% for e in inv.events.all %}<tr>
+      <td><b>{% if e.title %}{{ e.title }}{% else %}{{ e.get_kind_display }}{% endif %}</b></td>
+      <td class="nowrap"><b>{% if e.date_bs %}{{ e.date_bs }}{% else %}{{ e.date|bs }}{% endif %}</b><small>{{ e.date|ad }}</small></td>
+      <td class="nowrap">{{ e.time|time:"g:i A"|default:"—" }}</td>
+      <td>{{ e.venue }}<small>{{ e.address }}</small></td>
+      <td class="r"><button class="btn tiny" hx-post="{% url 'invite_event_delete' e.pk %}" hx-target="#ievents" hx-swap="outerHTML">Remove</button></td>
+    </tr>{% empty %}<tr><td colspan="5" class="empty">Add the wedding first. It sets the countdown on the card.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <form class="additem" hx-post="{% url 'invite_event_add' inv.pk %}" hx-target="#ievents" hx-swap="outerHTML">
+    {% for f in event_form %}<label class="field{% if f.name == 'venue' or f.name == 'address' %} grow{% endif %}{% if f.errors %} bad{% endif %}"><span>{{ f.label }}</span>{{ f }}{% for e in f.errors %}<em>{{ e }}</em>{% endfor %}</label>{% endfor %}
+    <button class="btn primary" type="submit">Add ceremony</button>
+  </form>
+</div>

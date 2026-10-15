@@ -1,0 +1,151 @@
+{% load bs static %}<!doctype html>
+<html lang="{% if inv.language == 'hi' %}hi{% else %}ne{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ inv.groom_name }} weds {{ inv.bride_name }} · {{ t.shubh }}</title>
+<meta name="description" content="{{ t.invite }}. {% if main %}{{ main.date|date:'j F Y' }}, {{ main.venue }}{% endif %}">
+<meta property="og:title" content="{{ inv.groom_name }} weds {{ inv.bride_name }}">
+<meta property="og:description" content="{{ t.shubh }}{% if main %} · {{ main.date|date:'j F Y' }} · {{ main.venue }}{% endif %}">
+<meta property="og:url" content="{{ url }}">
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+<meta name="theme-color" content="{% if inv.theme == 'emerald' %}#082419{% elif inv.theme == 'marigold' %}#f4e2bd{% else %}#3d070c{% endif %}">
+<meta name="robots" content="noindex, nofollow">{# family cards stay out of Google #}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="{% static 'css/invite.css' %}">
+<noscript><style>.gate{display:none}body{overflow:auto}[data-h],[data-r]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body class="t-{{ inv.theme }} locked" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lotus" viewBox="0 0 120 40">
+    <path d="M60 4c7 9 7 20 0 30-7-10-7-21 0-30z"/>
+    <path d="M58 34c-5-10-15-17-28-17 3 11 13 17 28 17zM62 34c5-10 15-17 28-17-3 11-13 17-28 17z"/>
+    <path d="M57 35c-11-5-24-5-36 1 11 5 25 5 36-1zM63 35c11-5 24-5 36 1-11 5-25 5-36-1z" opacity=".65"/>
+  </symbol>
+</svg>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+{# ---------- Gate: carved doors open on tap, music and petals start ---------- #}
+<div class="gate" id="gate">
+  <div class="door l"><div class="door-in"><div class="door-arch"></div><div class="door-mandala" data-mandala></div><i class="knob"></i></div></div>
+  <div class="door r"><div class="door-in"><div class="door-arch"></div><div class="door-mandala" data-mandala></div><i class="knob"></i></div></div>
+  <div class="gate-card">
+    <div class="om dev">ॐ</div>
+    <p class="dev ganesh">{{ t.ganesh }}</p>
+    {% if to %}<div class="guest"><span class="dev">{{ t.dear }}</span><b class="guest-name">{{ to }}</b><small class="dev">{{ t.invited }}</small></div>{% endif %}
+    <p class="dev shubh">{{ t.shubh }}</p>
+    <h1 class="gate-names"><span>{{ inv.groom_name }}</span><em>&amp;</em><span>{{ inv.bride_name }}</span></h1>
+    {% if main %}<p class="gate-date">{{ main.date|bs_short }}<br><small>{{ main.date|ad }}</small></p>{% endif %}
+    <button id="openBtn" class="open-btn" type="button"><span class="dev">{{ t.open }}</span><small>Tap to open{% if inv.music %} · with music{% endif %}</small></button>
+  </div>
+</div>
+
+{% if inv.music %}<audio id="music" src="{{ inv.music.url }}" loop preload="auto"></audio>
+<button class="music" id="musicBtn" type="button" aria-label="Play or pause music"><span class="disc"></span><span class="bars"><i></i><i></i><i></i><i></i></span></button>{% endif %}
+
+<main>
+<section class="hero">
+  <div class="toran" id="toran" aria-hidden="true"></div>
+  <p class="dev ganesh" data-h style="--i:0">{{ t.ganesh }}</p>
+  <div class="arch" data-h style="--i:1">
+    {% if inv.cover_photo %}<img src="{{ inv.cover_photo.url }}" alt="{{ inv.groom_name }} and {{ inv.bride_name }}">{% else %}<div class="arch-empty"><div data-mandala></div></div>{% endif %}
+  </div>
+  <p class="dev shubh" data-h style="--i:2">{{ t.shubh }}</p>
+  <h2 class="names" data-h style="--i:3"><span class="script">{{ inv.groom_name }}</span><span class="weds">weds</span><span class="script">{{ inv.bride_name }}</span></h2>
+  {% if inv.groom_name_np and inv.bride_name_np %}<p class="dev names-local" data-h style="--i:4">{{ inv.groom_name_np }} <b>{{ t.and }}</b> {{ inv.bride_name_np }}</p>{% endif %}
+  {% if to %}<p class="guest-line" data-h style="--i:5"><span class="dev">{{ t.dear }}</span> <mark>{{ to }}</mark></p>{% endif %}
+  {% if main %}<p class="hero-date" data-h style="--i:5"><span class="dev">{% if main.date_bs %}{{ main.date_bs }}{% else %}{{ main.date|bs }}{% endif %}</span>{{ main.date|date:"l, j F Y" }}</p>{% endif %}
+  <span class="scroll-cue" data-h style="--i:6"></span>
+</section>
+
+<section class="wrap message">
+  <div class="divider" data-r><span></span><svg><use href="#lotus"/></svg><span></span></div>
+  <p class="dev big" data-r>{{ message_local|linebreaksbr }}</p>
+  <p class="en" data-r>{{ message_en|linebreaksbr }}</p>
+</section>
+
+<section class="wrap couple">
+  <article class="person" data-r>
+    <div class="portrait"><div class="ring" data-mandala></div>{% if inv.groom_photo %}<img src="{{ inv.groom_photo.url }}" alt="{{ inv.groom_name }}">{% else %}<span class="initial">{{ inv.groom_name|first }}</span>{% endif %}</div>
+    <p class="dev role">{{ t.groom }}</p>
+    <h3 class="script">{{ inv.groom_name }}</h3>
+    {% if inv.groom_name_np %}<p class="dev local">{{ inv.groom_name_np }}</p>{% endif %}
+    {% if inv.groom_parents %}<p class="parents">{{ inv.groom_parents }}</p>{% endif %}
+  </article>
+  <div class="knot" data-r aria-hidden="true"><svg><use href="#lotus"/></svg></div>
+  <article class="person" data-r style="--d:150ms">
+    <div class="portrait"><div class="ring" data-mandala></div>{% if inv.bride_photo %}<img src="{{ inv.bride_photo.url }}" alt="{{ inv.bride_name }}">{% else %}<span class="initial">{{ inv.bride_name|first }}</span>{% endif %}</div>
+    <p class="dev role">{{ t.bride }}</p>
+    <h3 class="script">{{ inv.bride_name }}</h3>
+    {% if inv.bride_name_np %}<p class="dev local">{{ inv.bride_name_np }}</p>{% endif %}
+    {% if inv.bride_parents %}<p class="parents">{{ inv.bride_parents }}</p>{% endif %}
+  </article>
+</section>
+
+{% if countdown %}<section class="wrap countdown" id="countdown" data-at="{{ countdown }}">
+  <div class="cd-head" data-r><i class="diya"></i><h2 class="dev">{{ t.left }}</h2><i class="diya"></i></div>
+  <div class="cd" data-r>
+    <div><b data-u="d">0</b><span class="dev">{{ t.days }}</span></div>
+    <div><b data-u="h">0</b><span class="dev">{{ t.hours }}</span></div>
+    <div><b data-u="m">0</b><span class="dev">{{ t.minutes }}</span></div>
+    <div><b data-u="s">0</b><span class="dev">{{ t.seconds }}</span></div>
+  </div>
+  <p class="cd-done dev" hidden>{{ t.shubh }} · {{ t.thanks }}</p>
+</section>{% endif %}
+
+{% if events %}<section class="wrap events">
+  <div class="divider" data-r><span></span><svg><use href="#lotus"/></svg><span></span></div>
+  <h2 class="dev title" data-r>{{ t.events }}</h2>
+  <ol class="timeline">
+    {% for e in events %}<li class="ev {% if e.kind == 'wedding' %}main{% endif %}" data-r>
+      <span class="dot"></span>
+      <div class="ev-card">
+        <p class="dev ev-local">{{ e.label_local }}</p>
+        <p class="ev-en">{{ e.label_en }}</p>
+        <p class="dev ev-bsdate">{% if e.date_bs %}{{ e.date_bs }}{% else %}{{ e.date|bs }}{% endif %}</p>
+        <p class="ev-date">{{ e.date|date:"l, j F Y" }}{% if e.time %} · {{ e.time|time:"g:i A" }}{% endif %}</p>
+        
+        <p class="ev-venue"><b>{{ e.venue }}</b>{% if e.address %}<br>{{ e.address }}{% endif %}</p>
+        <div class="ev-actions">
+          <a href="{{ e.maps_url }}" target="_blank" rel="noopener"><span class="dev">{{ t.map }}</span></a>
+          <a href="{{ e.cal }}" target="_blank" rel="noopener"><span class="dev">{{ t.cal }}</span></a>
+        </div>
+      </div>
+    </li>{% endfor %}
+  </ol>
+</section>{% endif %}
+
+{% if photos %}<section class="wrap album-wrap">
+  <h2 class="dev title" data-r>{{ t.photos }}</h2>
+  <div class="album" id="album">
+    {% for p in photos %}<button type="button" class="ph" data-r style="--d:{{ forloop.counter0|divisibleby:3|yesno:'0,90' }}ms"><img src="{{ p.image.url }}" alt="" loading="lazy"></button>{% endfor %}
+  </div>
+</section>
+<div class="lb" id="lb" hidden><img alt=""><button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous">‹</button><button type="button" class="lb-n" aria-label="Next">›</button></div>{% endif %}
+
+{% if inv.rsvp_open %}<section class="wrap rsvp-wrap">
+  <div class="divider" data-r><span></span><svg><use href="#lotus"/></svg><span></span></div>
+  <h2 class="dev title" data-r>{{ t.rsvp }}</h2>
+  <div class="rsvp-card" data-r>{% include "public/_rsvp.html" %}</div>
+</section>{% endif %}
+
+{% if wishes or inv.rsvp_open %}<section class="wrap wishes-wrap">
+  <h2 class="dev title" data-r>{{ t.wishes }}</h2>
+  <div class="wishes" id="wishes">{% for w in wishes %}<blockquote class="wish" data-r><p>{{ w.message }}</p><cite>{{ w.name }}</cite></blockquote>{% endfor %}</div>
+</section>{% endif %}
+</main>
+
+<footer class="foot">
+  <div class="divider"><span></span><svg><use href="#lotus"/></svg><span></span></div>
+  <p class="dev big">{{ t.invite }}</p>
+  <p class="script foot-names">{{ inv.groom_name }} &amp; {{ inv.bride_name }}</p>
+  {% if inv.family_phone %}<p class="contact">Family contact · <a href="tel:{{ inv.family_phone }}">{{ inv.family_phone }}</a></p>{% endif %}
+  <a class="credit" href="{% url 'home' %}"><span>Invitation by</span><img src="{% if inv.theme == 'marigold' %}{% static 'img/logo.png' %}{% else %}{% static 'img/logo-dark.png' %}{% endif %}" alt="RangiChangi Production"></a>
+</footer>
+
+<script src="{% static 'js/htmx.min.js' %}"></script>
+<script src="{% static 'js/invite.js' %}"></script>
+</body>
+</html>

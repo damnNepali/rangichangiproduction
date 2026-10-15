@@ -1,0 +1,9 @@
+<figure class="pcard swap" id="photo-{{ g.pk }}">
+  <label class="pick"><input type="checkbox" name="ids" value="{{ g.pk }}" form="bulk" aria-label="Select photo"></label>
+  <img src="{{ g.image.url }}" alt="{{ g.title }}" loading="lazy">
+  <figcaption><b>{{ g.title|default:g.get_category_display }}</b><span>{{ g.get_category_display }}{% if g.featured %} · Homepage{% endif %}{% if saved %} · <em class="ok">Saved</em>{% endif %}</span></figcaption>
+  <div class="row">
+    <button class="btn tiny" hx-get="{% url 'photo_edit' g.pk %}" hx-target="#photo-{{ g.pk }}" hx-swap="outerHTML">Edit</button>
+    <button class="btn tiny red" hx-post="{% url 'gallery_delete' g.pk %}" hx-target="#photo-{{ g.pk }}" hx-swap="outerHTML swap:250ms" hx-confirm="Delete this photo?">Delete</button>
+  </div>
+</figure>

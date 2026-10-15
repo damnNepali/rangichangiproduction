@@ -1,0 +1,11 @@
+# Never put these on GitHub
+.env
+db.sqlite3
+media/*
+!media/.gitkeep
+staticfiles/
+tmp/
+venv/
+__pycache__/
+*.pyc
+.DS_Store

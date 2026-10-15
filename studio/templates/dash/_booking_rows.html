@@ -1,0 +1,17 @@
+{% load bs rc %}<div class="table-wrap swap" id="rows">
+<table class="table">
+  <thead><tr><th>Date</th><th>Event</th><th>Booking name</th><th>Status</th><th class="r">Total</th><th class="r">Advance</th><th class="r">Balance</th><th></th></tr></thead>
+  <tbody>
+  {% for b in rows %}<tr>
+    <td class="nowrap"><b>{{ b.event_date|bs_short }}</b><small>{{ b.event_date|ad }}{% if b.start_time %} · {{ b.start_time|time:"g:i A" }}{% endif %}</small></td>
+    <td><b>{{ b.event_name }}</b><small>{{ b.location }}</small></td>
+    <td>{{ b.client_name }}<small>{{ b.phone }}</small></td>
+    <td><span class="pill {{ b.status }}">{{ b.get_status_display }}</span></td>
+    <td class="r num">{{ b.total_cost|npr }}</td>
+    <td class="r num">{{ b.advance|npr }}</td>
+    <td class="r num {% if b.balance %}owe{% endif %}">{{ b.balance|npr }}</td>
+    <td class="r nowrap"><a class="btn tiny" href="{% url 'booking_bill' b.pk %}" target="_blank" rel="noopener">Bill</a> <a class="btn tiny" href="{% url 'booking_edit' b.pk %}">Edit</a> <a class="btn tiny" href="{% url 'quote_new' %}?booking={{ b.pk }}">Quote</a>{% if b.event_type == 'wedding' %} <a class="btn tiny" href="{% url 'invite_new' %}?booking={{ b.pk }}">Card</a>{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="8" class="empty">No bookings match. Try "All dates" or clear the search.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>

@@ -1,0 +1,4 @@
+<span class="bsdate">
+  <span class="bsdate-row">{% for w in widget.subwidgets %}{% include w.template_name with widget=w %}{% endfor %}</span>
+  <small class="bsdate-ad" aria-live="polite">{{ widget.ad_text }}</small>
+</span>

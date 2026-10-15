@@ -1,0 +1,3 @@
+{% load bs %}{% if not day %}Tap a date to check it.
+{% elif booked %}<span class="swap"><b>{{ day|bs }} ({{ day|ad }}) is booked.</b> Pick another day, or message us about a second crew.</span>
+{% else %}<span class="swap"><b>{{ day|bs }} ({{ day|ad }}) is free.</b> <button type="button" class="link" data-pick="{{ day|bs_iso }}">Request this date</button></span>{% endif %}

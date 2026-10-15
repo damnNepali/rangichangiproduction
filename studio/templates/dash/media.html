@@ -1,0 +1,24 @@
+{% extends "dash/base.html" %}
+{% block title %}Media{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker">Photos and clips shown on the website</p><h1>Media</h1></div>
+</header>
+
+<h2 class="section rise">Homepage slots</h2>
+<p class="mute rise">Until you upload a photo, the website shows a line drawing in that place.</p>
+<div class="cards slots">
+  {% for s in slots %}<article class="card slot rise" style="--d:{{ forloop.counter0 }}0ms">
+    <div class="preview">{% if s.asset %}{% if s.asset.is_video %}<video src="{{ s.asset.file.url }}" muted loop autoplay playsinline></video>{% else %}<img src="{{ s.asset.file.url }}" alt="">{% endif %}{% else %}<span>Empty</span>{% endif %}</div>
+    <h3>{{ s.name }}</h3>
+    <p class="mute small">{{ s.help }}</p>
+    <form method="post" enctype="multipart/form-data" action="{% url 'asset_upload' s.key %}" class="row">
+      {% csrf_token %}<input id="file-{{ s.key }}" type="file" name="file" accept="image/*,video/mp4,video/webm" required data-autosubmit>
+      <label class="btn tiny primary" for="file-{{ s.key }}">{% if s.asset %}Replace{% else %}Upload{% endif %}</label>
+    </form>
+    {% if s.asset %}<form method="post" action="{% url 'asset_clear' s.key %}">{% csrf_token %}<button class="btn tiny" type="submit">Remove</button></form>{% endif %}
+  </article>{% endfor %}
+</div>
+
+<p class="mute rise">Photos and videos for the gallery page are under <a href="{% url 'gallery_manage' %}">Gallery</a>.</p>
+{% endblock %}

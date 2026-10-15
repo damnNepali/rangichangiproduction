@@ -1,0 +1,18 @@
+{% load bs %}<div id="dcal" class="swap">
+  <div class="cal-head">
+    <div><h2>{{ month_name }}</h2><small>{{ month_en }} · {{ ad_span }}</small></div>
+    <div class="steps">
+      <button type="button" aria-label="Previous month" hx-get="{% url 'dash_calendar' %}?y={{ prev.y }}&m={{ prev.m }}" hx-target="#dcal" hx-swap="outerHTML">‹</button>
+      <button type="button" aria-label="Next month" hx-get="{% url 'dash_calendar' %}?y={{ next.y }}&m={{ next.m }}" hx-target="#dcal" hx-swap="outerHTML">›</button>
+    </div>
+  </div>
+  <div class="month">
+    {% for d in day_names %}<span class="dn">{{ d }}</span>{% endfor %}
+    {% for week in weeks %}{% for c in week %}
+    {% if c.in_month %}<div class="day{% if c.today %} today{% endif %}{% if c.items %} busy{% endif %}">
+      <a class="n" href="{% url 'booking_new' %}?date={{ c.date|date:'Y-m-d' }}" title="Add a booking on {{ c.date|bs_short }} ({{ c.date|ad }})">{{ c.bs_day }}</a><span class="adday">{{ c.date.day }}</span>
+      {% for b in c.items %}<a class="ev {{ b.status }}" href="{% url 'booking_edit' b.pk %}" title="{{ b.event_name }}">{{ b.event_name }}</a>{% endfor %}
+    </div>{% else %}<div class="day out"></div>{% endif %}{% endfor %}{% endfor %}
+  </div>
+  <p class="legend"><i class="confirmed"></i>Confirmed <i class="enquiry"></i>Enquiry <i class="completed"></i>Completed · Big number: Nepali date, small: English. Click a date to add a booking.</p>
+</div>

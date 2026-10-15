@@ -1,0 +1,4 @@
+# For a VPS with Nginx (GO-LIVE.md). cPanel only needs requirements.txt.
+-r requirements.txt
+gunicorn>=22
+psycopg[binary]>=3.1

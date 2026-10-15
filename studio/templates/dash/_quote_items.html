@@ -1,0 +1,40 @@
+{% load rc %}<div id="qitems" class="swap">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th></th></tr></thead>
+    <tbody>
+    {% for i in q.items.all %}{% if editing == i.pk %}<tr class="editing">
+      <td>{{ edit_form.description }}{% for e in edit_form.description.errors %}<em class="error">{{ e }}</em>{% endfor %}</td>
+      <td class="r" style="width:90px">{{ edit_form.quantity }}</td>
+      <td class="r" style="width:150px">{{ edit_form.rate }}</td>
+      <td class="r"><label class="check">{{ edit_form.complimentary }} <span>Complimentary</span></label></td>
+      <td class="r nowrap"><button class="btn tiny primary" hx-post="{% url 'quote_item_edit' i.pk %}" hx-include="closest tr" hx-target="#qitems" hx-swap="outerHTML">Save</button>
+        <button class="btn tiny" hx-get="{% url 'quote_part' q.pk 'items' %}" hx-target="#qitems" hx-swap="outerHTML">Cancel</button></td>
+    </tr>{% else %}<tr>
+      <td><b>{{ i.description }}</b></td>
+      <td class="r num">{{ i.quantity }}</td>
+      <td class="r num">{% if i.complimentary %}—{% else %}{{ i.rate|npr }}{% endif %}</td>
+      <td class="r num">{% if i.complimentary %}<span class="pill completed">Complimentary</span>{% else %}{{ i.amount|npr }}{% endif %}</td>
+      <td class="r nowrap"><button class="btn tiny" hx-get="{% url 'quote_item_edit' i.pk %}" hx-target="#qitems" hx-swap="outerHTML">Edit</button>
+        <button class="btn tiny" hx-post="{% url 'quote_item_delete' i.pk %}" hx-target="#qitems" hx-swap="outerHTML">Remove</button></td>
+    </tr>{% endif %}{% empty %}<tr><td colspan="5" class="empty">Add the package, album, extra days or anything else with a price.</td></tr>{% endfor %}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3" class="r">Subtotal</td><td class="r num">{{ q.subtotal|npr }}</td><td></td></tr>
+      {% if q.discount %}<tr><td colspan="3" class="r">Discount</td><td class="r num">- {{ q.discount|npr }}</td><td></td></tr>{% endif %}
+      <tr class="strong"><td colspan="3" class="r">Total</td><td class="r num">{{ q.total|npr }}</td><td></td></tr>
+      <tr><td colspan="3" class="r">Advance to confirm ({{ q.advance_percent }}%)</td><td class="r num">{{ q.advance_amount|npr }}</td><td></td></tr>
+      <tr><td colspan="3" class="r">Balance after advance</td><td class="r num">{{ q.balance|npr }}</td><td></td></tr>
+    </tfoot>
+  </table>
+  </div>
+  <form class="additem" hx-post="{% url 'quote_item_add' q.pk %}" hx-target="#qitems" hx-swap="outerHTML">
+    <label class="field grow"><span>Description</span>{{ item_form.description }}</label>
+    <label class="field qty"><span>Qty</span>{{ item_form.quantity }}</label>
+    <label class="field rate"><span>Rate (Rs)</span>{{ item_form.rate }}</label>
+    <label class="check">{{ item_form.complimentary }} <span>Complimentary</span></label>
+    <button class="btn primary" type="submit">Add line</button>
+    {% if item_form.errors %}<em class="error full">Fill in the description.</em>{% endif %}
+  </form>
+  <p class="hintline">Press <b>Edit</b> on any line to change its amount. Discount and advance % are under "Edit details".</p>
+</div>

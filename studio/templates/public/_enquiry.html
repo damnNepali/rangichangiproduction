@@ -1,0 +1,17 @@
+{% load bs %}{% if sent %}
+<div class="sent swap" id="enquiry">
+  <div class="tick"></div>
+  <h3>Thank you, {{ sent.client_name }}.</h3>
+  <p>We have your request for {{ sent.event_date|bs }} ({{ sent.event_date|ad }}) and will call {{ sent.phone }} within a day to confirm.</p>
+  {% if summary %}<a class="btn btn-line" href="https://wa.me/{{ studio.whatsapp }}?text={{ summary|urlencode }}" target="_blank" rel="noopener">Also send it on WhatsApp</a>{% endif %}
+</div>
+{% else %}
+<form class="form swap" id="enquiry" hx-post="{% url 'enquiry' %}" hx-target="#enquiry" hx-swap="outerHTML">
+  {% csrf_token %}
+  {% for f in form %}{% if f.name == "website" %}<label class="trap" aria-hidden="true">{{ f.label }}<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+  {% else %}<label class="f{% if f.name == 'notes' or f.name == 'location' or f.name == 'event_date' %} wide{% endif %}{% if f.errors %} bad{% endif %}">
+    <span>{{ f.label }}</span>{{ f }}{% for e in f.errors %}<em>{{ e }}</em>{% endfor %}
+  </label>{% endif %}{% endfor %}
+  <button class="btn btn-fill wide" type="submit">Send booking request</button>
+</form>
+{% endif %}

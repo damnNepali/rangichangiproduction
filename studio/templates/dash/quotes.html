@@ -1,0 +1,26 @@
+{% extends "dash/base.html" %}{% load bs rc %}
+{% block title %}Quotations{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker">Price offers for clients, downloadable as PDF</p><h1>Quotations</h1></div>
+  <a class="btn primary" href="{% url 'quote_new' %}">New quotation</a>
+</header>
+<section class="card flush rise" style="--d:80ms">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Quotation</th><th>Client</th><th>Events</th><th>Status</th><th class="r">Total</th><th class="r">Advance</th><th></th></tr></thead>
+    <tbody>
+    {% for q in rows %}<tr>
+      <td class="nowrap"><b>{{ q.number }}</b><small>{{ q.issued|bs_short }} · {{ q.issued|ad }}</small></td>
+      <td><b>{{ q.client_name }}</b><small>{{ q.get_side_display }}{% if q.couple %} · {{ q.couple }}{% endif %}</small></td>
+      <td>{% for e in q.events.all %}{{ e.name }} <small style="display:inline">{{ e.date|bs_short }}</small>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+      <td><span class="pill {% if q.status == 'accepted' %}completed{% elif q.status == 'sent' %}confirmed{% elif q.status == 'declined' %}cancelled{% else %}enquiry{% endif %}">{{ q.get_status_display }}</span></td>
+      <td class="r num">{{ q.total|npr }}</td>
+      <td class="r num">{{ q.advance_amount|npr }}</td>
+      <td class="r nowrap"><a class="btn tiny" href="{% url 'quote_pdf' q.pk %}">PDF</a> <a class="btn tiny" href="{% url 'quote_detail' q.pk %}">Open</a></td>
+    </tr>{% empty %}<tr><td colspan="7" class="empty">No quotations yet. Create one, or press "Quote" on any booking.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gallery | {{ studio.name }}</title>
+<meta name="description" content="Wedding, ceremony and business photos and films by {{ studio.name }}, Kathmandu.">
+<link rel="canonical" href="https://{{ studio.site }}/gallery/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{% static 'img/logo.png' %}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="{% url 'home' %}" aria-label="{{ studio.name }} home"><img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}"></a>
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'home' %}#events">Weddings &amp; events</a></li>
+      <li><a href="{% url 'home' %}#packages">Packages</a></li>
+      <li><a href="{% url 'home' %}#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-fill sm" href="{% url 'home' %}#book">Book a date</a>
+  </div>
+</nav>
+
+<main>
+<section class="gpage-head">
+  <div class="wrap">
+    <p class="eyebrow" data-h style="--i:0">Gallery</p>
+    <h1 data-h style="--i:1">Moments we have <em class="lux">framed.</em></h1>
+    <p class="lede" data-h style="--i:2">Weddings, family ceremonies and brands, photographed and filmed by our crew.</p>
+    <div class="gtabs" data-h style="--i:3">
+      <a href="?tab=photos" class="{% if tab == 'photos' %}on{% endif %}">Photos <small>{{ photo_count }}</small></a>
+      <a href="?tab=videos" class="{% if tab == 'videos' %}on{% endif %}">Videos <small>{{ video_count }}</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="gsection">
+  <div class="wrap">
+  {% if tab == "photos" %}
+    {% if cats|length > 1 %}<div class="chips" role="tablist" aria-label="Filter photos">
+      <button type="button" class="chip on" hx-get="{% url 'gallery_partial' %}" hx-target="#ggrid">All</button>
+      {% for key, label in cats %}<button type="button" class="chip" hx-get="{% url 'gallery_partial' %}?cat={{ key }}" hx-target="#ggrid">{{ label }}</button>{% endfor %}
+    </div>{% endif %}
+    <div class="ggrid" id="ggrid">
+      {% if photos %}{% include "public/_gallery.html" %}{% else %}<p class="empty-note">Photos are on their way.</p>{% endif %}
+    </div>
+  {% else %}
+    <div class="vgrid">
+      {% for v in videos %}<button type="button" class="vcard" data-r style="--d:{{ forloop.counter0 }}"
+        {% if v.embed_url %}data-embed="{{ v.embed_url }}"{% elif v.file %}data-file="{{ v.file.url }}"{% endif %}>
+        {% if v.cover_url %}<img src="{{ v.cover_url }}" alt="" loading="lazy">{% elif v.file %}<video src="{{ v.file.url }}#t=1" muted preload="metadata"></video>{% endif %}
+        <span class="vplay"></span>
+        <span class="vcap"><b>{{ v.title }}</b><small>{{ v.get_category_display }}</small></span>
+      </button>{% empty %}<p class="empty-note">Films are on their way.</p>{% endfor %}
+    </div>
+  {% endif %}
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lb" hidden><img alt=""><p class="lb-cap"></p><button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous">‹</button><button type="button" class="lb-n" aria-label="Next">›</button></div>
+<div class="vmodal" id="vmodal" hidden><div class="frame"></div><button type="button" class="x" aria-label="Close">×</button></div>
+
+<footer>
+  <div class="wrap">
+    <img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}">
+    <span>© {% now "Y" %} {{ studio.name }} · {{ studio.address }} · {{ studio.phone }}</span>
+    <a href="{% url 'home' %}#book">Book a date</a>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/{{ studio.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.7-2c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.2 1.2-3.8-.3-.4a10.3 10.3 0 0 1-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.3 16 26.3zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+<script src="{% static 'js/htmx.min.js' %}"></script>
+<script src="{% static 'js/gallery.js' %}"></script>
+</body>
+</html>

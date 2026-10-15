@@ -1,0 +1,5 @@
+{% for p in photos %}<button type="button" class="gph swap" data-full="{{ p.url }}" data-cap="{{ p.title }}" style="--d:{{ forloop.counter0 }}">
+  <img src="{{ p.url }}" alt="{{ p.title }}" loading="lazy">
+  <span class="gcap"><b>{{ p.title }}</b><small>{{ p.label }}</small></span>
+</button>{% endfor %}
+{% if more %}<div class="gmore" id="gmore"><button type="button" class="btn btn-line" hx-get="{% url 'gallery_partial' %}?cat={{ cat }}&page={{ next_page }}" hx-target="#gmore" hx-swap="outerHTML">Show more photos</button></div>{% endif %}

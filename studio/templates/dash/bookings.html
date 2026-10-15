@@ -1,0 +1,25 @@
+{% extends "dash/base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker">Every event, with cost, advance and balance</p><h1>Bookings</h1></div>
+  <a class="btn primary" href="{% url 'booking_new' %}">New booking</a>
+</header>
+
+<form class="filters rise" style="--d:60ms" hx-get="{% url 'bookings' %}" hx-target="#rows" hx-swap="outerHTML" hx-trigger="input changed delay:250ms from:#q, change">
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="Search name, phone, event or location" autocomplete="off">
+  <select id="when" name="when" aria-label="When">
+    <option value="upcoming" {% if when == 'upcoming' %}selected{% endif %}>Upcoming</option>
+    <option value="past" {% if when == 'past' %}selected{% endif %}>Past</option>
+    <option value="all" {% if when == 'all' %}selected{% endif %}>All dates</option>
+  </select>
+  <select id="status" name="status" aria-label="Status">
+    <option value="">Any status</option>
+    {% for key, label in statuses %}<option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+</form>
+
+<section class="card flush rise" style="--d:120ms">
+  {% include "dash/_booking_rows.html" %}
+</section>
+{% endblock %}

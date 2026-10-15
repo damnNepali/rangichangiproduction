@@ -1,0 +1,15 @@
+{% if sent %}
+<div class="rsvp-done swap" id="rsvp">
+  <div class="tick"></div>
+  <p class="dev big">{{ t.thanks }}, {{ sent.name }}!</p>
+  <p>{% if sent.attending == "yes" %}We look forward to seeing you{% if sent.guests > 1 %} and your {{ sent.guests|add:"-1" }} guest{{ sent.guests|add:"-1"|pluralize }}{% endif %}.{% elif sent.attending == "maybe" %}We hope you can make it.{% else %}You will be missed. Thank you for your blessings.{% endif %}</p>
+</div>
+{% if sent.message %}<blockquote class="wish swap" hx-swap-oob="afterbegin:#wishes"><p>{{ sent.message }}</p><cite>{{ sent.name }}</cite></blockquote>{% endif %}
+{% else %}
+<form class="rsvp swap" id="rsvp" hx-post="{% url 'invite_rsvp' inv.slug %}" hx-target="#rsvp" hx-swap="outerHTML">
+  {% for f in form %}<label class="f{% if f.name == 'message' or f.name == 'attending' %} wide{% endif %}{% if f.errors %} bad{% endif %}">
+    <span>{{ f.label }}</span>{{ f }}{% for e in f.errors %}<em>{{ e }}</em>{% endfor %}
+  </label>{% endfor %}
+  <button class="send wide" type="submit">Send reply</button>
+</form>
+{% endif %}

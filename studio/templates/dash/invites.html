@@ -1,0 +1,21 @@
+{% extends "dash/base.html" %}{% load bs %}
+{% block title %}Invitations{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker">Online wedding cards with music, ceremonies and RSVP</p><h1>Invitations</h1></div>
+  <a class="btn primary" href="{% url 'invite_new' %}">New invitation</a>
+</header>
+<div class="cards">
+  {% for i in rows %}<article class="card invite-card rise theme-{{ i.theme }}" style="--d:{{ forloop.counter0 }}0ms">
+    <div class="invite-thumb">{% if i.cover_photo %}<img src="{{ i.cover_photo.url }}" alt="">{% endif %}<span>{{ i.groom_name }} <i>weds</i> {{ i.bride_name }}</span></div>
+    <div class="row between"><span class="pill {% if i.is_live %}completed{% else %}cancelled{% endif %}">{% if i.is_live %}Published{% else %}Draft{% endif %}</span><small>{{ i.get_language_display }} · {{ i.get_theme_display }}</small></div>
+    <p class="mute small">/{{ i.slug }}/</p>
+    <p class="small">{% with e=i.main_event %}{% if e %}{{ e.get_kind_display }} on {{ e.date|bs_short }} ({{ e.date|ad }}) · {{ e.venue }}{% endif %}{% endwith %}</p>
+    <p class="small"><b>{{ i.n_rsvp }}</b> replies · <b>{{ i.n_guests|default:0 }}</b> guests coming</p>
+    <div class="row">
+      <a class="btn tiny primary" href="{% url 'invite_detail' i.pk %}">Manage</a>
+      <a class="btn tiny" href="{{ i.get_absolute_url }}" target="_blank" rel="noopener">Open card ↗</a>
+    </div>
+  </article>{% empty %}<p class="empty">No invitations yet. Create one for a wedding couple, or open a wedding booking and choose "Card".</p>{% endfor %}
+</div>
+{% endblock %}

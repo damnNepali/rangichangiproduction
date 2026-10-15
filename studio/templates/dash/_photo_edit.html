@@ -1,0 +1,12 @@
+<form class="pcard editing swap" id="photo-{{ g.pk }}" hx-post="{% url 'photo_edit' g.pk %}" hx-target="#photo-{{ g.pk }}" hx-swap="outerHTML" hx-encoding="multipart/form-data">
+  <img src="{{ g.image.url }}" alt="">
+  <label class="field"><span>Title</span>{{ form.title }}</label>
+  <label class="field"><span>Type</span>{{ form.category }}</label>
+  <label class="check">{{ form.featured }} <span>On the homepage</span></label>
+  <label class="field"><span>Replace photo</span>{{ form.image }}</label>
+  {% for e in form.non_field_errors %}<em class="error">{{ e }}</em>{% endfor %}{% for e in form.image.errors %}<em class="error">{{ e }}</em>{% endfor %}
+  <div class="row">
+    <button class="btn tiny primary" type="submit">Save</button>
+    <button class="btn tiny" type="button" hx-get="{% url 'photo_edit' g.pk %}?cancel=1" hx-target="#photo-{{ g.pk }}" hx-swap="outerHTML">Cancel</button>
+  </div>
+</form>

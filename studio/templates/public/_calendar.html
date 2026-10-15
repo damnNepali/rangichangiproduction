@@ -1,0 +1,13 @@
+{% load bs %}<div class="cal swap" id="calbox">
+  <header>
+    <button type="button" class="step" aria-label="Previous month" {% if is_current %}disabled{% endif %} hx-get="{% url 'calendar_partial' %}?y={{ prev.y }}&m={{ prev.m }}" hx-target="#calbox" hx-swap="outerHTML">‹</button>
+    <div class="cal-title"><b>{{ month_name }}</b><small>{{ month_en }} · {{ ad_span }}</small></div>
+    <button type="button" class="step" aria-label="Next month" hx-get="{% url 'calendar_partial' %}?y={{ next.y }}&m={{ next.m }}" hx-target="#calbox" hx-swap="outerHTML">›</button>
+  </header>
+  <div class="grid7">
+    {% for d in day_names %}<span>{{ d }}</span>{% endfor %}
+    {% for week in weeks %}{% for c in week %}{% if c.in_month %}<button type="button" class="{% if c.booked %}bk{% endif %}{% if c.today %} now{% endif %}" {% if c.past %}disabled{% endif %} aria-label="{{ c.date|bs_short }}, {{ c.date|ad }}{% if c.booked %}, booked{% endif %}" hx-get="{% url 'day_partial' %}?d={{ c.date|date:'Y-m-d' }}" hx-target="#calMsg"><b>{{ c.bs_day }}</b><small>{{ c.date.day }}</small></button>{% else %}<div></div>{% endif %}{% endfor %}{% endfor %}
+  </div>
+  <div class="key"><span><i></i>Free</span><span><i class="b"></i>Booked</span><span class="mute-note">Big: Nepali date · small: English date</span></div>
+  <p class="msg" id="calMsg" aria-live="polite">Tap a date to check it.</p>
+</div>

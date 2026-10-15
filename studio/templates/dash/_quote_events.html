@@ -1,0 +1,30 @@
+{% load bs %}<div id="qevents" class="swap">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Event</th><th>Date (B.S.)</th><th>Time</th><th>Location</th><th>Team</th><th></th></tr></thead>
+    <tbody>
+    {% for e in q.events.all %}{% if editing == e.pk %}<tr class="editing">
+      <td>{{ edit_form.name }}</td>
+      <td style="min-width:330px">{{ edit_form.date }}{% for x in edit_form.date.errors %}<em class="error">{{ x }}</em>{% endfor %}</td>
+      <td style="min-width:150px">{{ edit_form.start_time }}{{ edit_form.end_time }}</td>
+      <td>{{ edit_form.location }}</td>
+      <td>{{ edit_form.team }}</td>
+      <td class="r nowrap"><button class="btn tiny primary" hx-post="{% url 'quote_event_edit' e.pk %}" hx-include="closest tr" hx-target="#qevents" hx-swap="outerHTML">Save</button>
+        <button class="btn tiny" hx-get="{% url 'quote_part' q.pk 'events' %}" hx-target="#qevents" hx-swap="outerHTML">Cancel</button></td>
+    </tr>{% else %}<tr>
+      <td><b>{{ e.name }}</b></td>
+      <td class="nowrap"><b>{{ e.date|bs }}</b><small>{{ e.date|ad }}</small></td>
+      <td class="nowrap">{{ e.times|default:"—" }}</td>
+      <td>{{ e.location }}</td>
+      <td><small style="display:inline">{{ e.team|default:q.team|default:"—" }}</small></td>
+      <td class="r nowrap"><button class="btn tiny" hx-get="{% url 'quote_event_edit' e.pk %}" hx-target="#qevents" hx-swap="outerHTML">Edit</button>
+        <button class="btn tiny" hx-post="{% url 'quote_event_delete' e.pk %}" hx-target="#qevents" hx-swap="outerHTML">Remove</button></td>
+    </tr>{% endif %}{% empty %}<tr><td colspan="6" class="empty">Add each event: engagement, mehendi, wedding, reception…</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <form class="additem" hx-post="{% url 'quote_event_add' q.pk %}" hx-target="#qevents" hx-swap="outerHTML">
+    {% for f in event_form %}<label class="field{% if f.name == 'location' or f.name == 'team' %} grow{% endif %}{% if f.name == 'date' %} datef{% endif %}{% if f.errors %} bad{% endif %}"><span>{{ f.label }}</span>{{ f }}{% for e in f.errors %}<em>{{ e }}</em>{% endfor %}</label>{% endfor %}
+    <button class="btn primary" type="submit">Add event</button>
+  </form>
+</div>

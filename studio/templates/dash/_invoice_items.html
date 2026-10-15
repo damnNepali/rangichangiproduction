@@ -1,0 +1,27 @@
+{% load rc %}<div id="items" class="swap">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Service</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th></th></tr></thead>
+    <tbody>
+      {% for i in inv.items.all %}<tr>
+        <td><b>{{ i.description }}</b></td><td class="r num">{{ i.quantity }}</td><td class="r num">{{ i.rate|npr }}</td><td class="r num">{{ i.amount|npr }}</td>
+        <td class="r"><button class="btn tiny" hx-post="{% url 'item_delete' i.pk %}" hx-target="#items" hx-swap="outerHTML">Remove</button></td>
+      </tr>{% empty %}<tr><td colspan="5" class="empty">Add the first service below, e.g. "Social media management (monthly)".</td></tr>{% endfor %}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3" class="r">Subtotal</td><td class="r num">{{ inv.subtotal|npr }}</td><td></td></tr>
+      {% if inv.discount %}<tr><td colspan="3" class="r">Discount</td><td class="r num">- {{ inv.discount|npr }}</td><td></td></tr>{% endif %}
+      <tr class="strong"><td colspan="3" class="r">Total</td><td class="r num">{{ inv.total|npr }}</td><td></td></tr>
+      <tr><td colspan="3" class="r">Received</td><td class="r num">{{ inv.paid|npr }}</td><td></td></tr>
+      <tr class="strong"><td colspan="3" class="r">Balance due</td><td class="r num {% if inv.balance %}owe{% endif %}">{{ inv.balance|npr }}</td><td></td></tr>
+    </tfoot>
+  </table>
+  </div>
+  <form class="additem" hx-post="{% url 'item_add' inv.pk %}" hx-target="#items" hx-swap="outerHTML">
+    <label class="field grow"><span>Service</span>{{ item_form.description }}</label>
+    <label class="field qty"><span>Qty</span>{{ item_form.quantity }}</label>
+    <label class="field rate"><span>Rate (Rs)</span>{{ item_form.rate }}</label>
+    <button class="btn primary" type="submit">Add line</button>
+    {% if item_form.errors %}<em class="error full">Fill in the service and its rate.</em>{% endif %}
+  </form>
+</div>

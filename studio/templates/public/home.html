@@ -1,0 +1,227 @@
+{% load static rc %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ studio.name }} | Wedding Photography & Cinematography in Kathmandu</title>
+<meta name="description" content="Wedding, engagement, bratabandha and pasni photography and films, plus product shoots, business ads, reels and social media management. {{ studio.address }}. Call {{ studio.phone }}.">
+<link rel="canonical" href="https://{{ studio.site }}/">
+<meta property="og:title" content="{{ studio.name }}">
+<meta property="og:description" content="Photography and films for weddings, ceremonies and brands in Kathmandu.">
+<meta property="og:url" content="https://{{ studio.site }}/">
+<meta property="og:image" content="https://{{ studio.site }}{% static 'img/logo.png' %}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{% static 'img/logo.png' %}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"{{ studio.name }}","telephone":"+977{{ studio.phone }}","url":"https://{{ studio.site }}/","address":{"@type":"PostalAddress","streetAddress":"Ramshahpath, Putalisadak","addressLocality":"Kathmandu","addressCountry":"NP"}}
+</script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+{# The drone lives above the page and is flown by scroll #}
+<div class="sky" aria-hidden="true">
+  <div class="drone" id="drone">
+    {% if assets.drone %}<img src="{{ assets.drone.file.url }}" alt="">{% else %}
+    <svg viewBox="0 0 160 74" class="kit">
+      <ellipse class="prop" cx="28" cy="12" rx="27" ry="3"/><ellipse class="prop" cx="132" cy="12" rx="27" ry="3"/>
+      <path d="M28 14v10M132 14v10M28 24h104" fill="none"/>
+      <rect x="54" y="16" width="52" height="20" rx="10"/>
+      <path d="M62 36l-8 22M98 36l8 22M46 58h16M98 58h16" fill="none"/>
+      <rect x="71" y="38" width="18" height="15" rx="4"/><circle cx="80" cy="46" r="4"/>
+      <circle class="led" cx="62" cy="26" r="2.4"/>
+    </svg>{% endif %}
+  </div>
+</div>
+<img class="peek" id="peek" alt="" hidden>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="{{ studio.name }} home"><img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}"></a>
+    <ul>
+      <li><a href="{% url 'gallery' %}">Gallery</a></li>
+      <li><a href="#events">Weddings &amp; events</a></li>
+            <li><a href="#business">Business</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-fill sm" href="#book">Book a date</a>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-h style="--i:0">Photography · Cinematography · Kathmandu</p>
+    <h1 id="h1" data-h style="--i:1">Every story, <em class="lux">beautifully</em> framed.</h1>
+    <div class="orn" data-h style="--i:2"><span></span><i></i><span></span></div>
+    <p class="lede" data-h style="--i:3">Weddings, family ceremonies and brands, filmed and photographed by one crew from Putalisadak.</p>
+    <div class="cta" data-h style="--i:4">
+      <a class="btn btn-fill magnet" href="#book">Book your date</a>
+      <a class="more" href="#packages">View packages <span aria-hidden="true">›</span></a>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true">
+      {% for f in fan %}<figure class="fan-card{% if not f.url %} empty{% endif %}" style="--i:{{ forloop.counter0 }}">{% if f.url %}<img src="{{ f.url }}" alt="">{% else %}<span>{{ f.title }}</span>{% endif %}</figure>{% endfor %}
+    </div>
+    </div>
+  </div>
+</section>
+
+{% if strip|length >= 4 %}<div class="strip" aria-hidden="true">
+  <div class="strip-row">{% for p in strip %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}{% for p in strip %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}</div>
+  <div class="strip-row rev">{% for p in strip reversed %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}{% for p in strip reversed %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}</div>
+</div>{% else %}<div class="marquee" aria-hidden="true"><div>
+  {% for _ in "12" %}<span>Weddings</span><i></i><span>Bratabandha</span><i></i><span>Pasni</span><i></i><span>Haldi &amp; Mehendi</span><i></i><span>Reels</span><i></i><span>Product shoots</span><i></i><span>Business ads</span><i></i><span>Drone</span><i></i><span>Documentary</span><i></i><span>Live coverage</span><i></i>{% endfor %}
+</div></div>{% endif %}
+
+<section class="teaser" id="work">
+  <div class="wrap teaser-in">
+    <div>
+      <p class="eyebrow" data-reveal>Gallery</p>
+      <h2 class="h2" data-reveal data-split>Photos and films from <em class="lux">real days.</em></h2>
+      <a class="btn btn-fill magnet" href="{% url 'gallery' %}" data-reveal>Open the full gallery</a>
+    </div>
+    {% if assets.gimbal %}<img class="gimbal gimbal-img small" id="gimbal" src="{{ assets.gimbal.file.url }}" alt="Our camera on a gimbal">{% else %}
+    <svg class="gimbal kit small" id="gimbal" viewBox="0 0 220 290" aria-hidden="true">
+      <g class="rig">
+        <g class="head">
+          <path d="M160 72h28v78h-78" fill="none"/>
+          <rect x="58" y="38" width="104" height="68" rx="12"/>
+          <rect x="82" y="26" width="34" height="12" rx="3"/>
+          <circle cx="110" cy="72" r="24"/><circle cx="110" cy="72" r="12"/>
+          <circle cx="146" cy="50" r="3" class="rec"/>
+        </g>
+        <g class="handle">
+          <rect x="97" y="150" width="26" height="126" rx="13"/>
+          <circle cx="110" cy="150" r="10"/>
+          <circle cx="110" cy="186" r="5"/><path d="M104 204h12" fill="none"/>
+        </g>
+      </g>
+    </svg>{% endif %}
+  </div>
+  {% if strip %}<a class="teaser-row" href="{% url 'gallery' %}" aria-label="Open the gallery">{% for p in strip|slice:":6" %}<img src="{{ p.url }}" alt="" loading="lazy" style="--i:{{ forloop.counter0 }}">{% endfor %}</a>{% endif %}
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal>Weddings &amp; events</p>
+      <h2 class="h2" data-reveal data-split>Every ceremony, from the ground <em class="lux">and the air.</em></h2>
+      <p class="lede" data-reveal>Photo, cinematic film, same-week reels and drone, shot by one crew that knows the order of the day.</p>
+    </div>
+    <ul class="rows">
+      {% for e in events %}<li data-reveal{% if e.img %} data-img="{{ e.img }}"{% endif %}><span class="thumb">{% if e.img %}<img src="{{ e.img }}" alt="" loading="lazy">{% endif %}</span><h3>{{ e.name }}</h3><p>{{ e.text }}</p><a class="row-cta" href="#book" data-type="{{ e.key }}" aria-label="Book {{ e.name }}">Book ›</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% if gallery %}<section class="gal" id="gallery">
+  <div class="gal-pin">
+    <div class="wrap gal-head"><p class="eyebrow">Recent work</p><h2 class="h2">Featured <em class="lux">stories.</em></h2></div>
+    <div class="gal-track" id="galTrack">
+      {% for g in gallery %}<figure class="shot{% if not g.url %} empty{% endif %}">
+        {% if g.url %}<img src="{{ g.url }}" alt="{{ g.title }}" loading="lazy">{% endif %}
+        <figcaption><b>{{ g.title }}</b><span>{{ g.label }}</span></figcaption>
+      </figure>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endif %}
+
+{% if assets.showreel %}<section class="film">
+  <div class="wrap"><p class="eyebrow" data-reveal>Showreel</p><h2 class="h2" data-reveal data-split>Watch our <em class="lux">work move.</em></h2>
+  <div class="reel has-media" id="reel">{% if assets.showreel.is_video %}<video src="{{ assets.showreel.file.url }}" autoplay muted playsinline loop></video>{% else %}<img src="{{ assets.showreel.file.url }}" alt="Showreel">{% endif %}</div></div>
+</section>{% endif %}
+
+<section class="light" id="light">
+  <div class="beam"></div>
+  <div class="wrap">
+    {% if assets.light %}<img class="lamp lamp-img" src="{{ assets.light.file.url }}" alt="Our studio light">{% else %}
+    <svg class="lamp kit" viewBox="0 0 200 320" aria-hidden="true">
+      <path d="M92 150v150M92 300l-40 16M92 300l40 16M92 300v16" fill="none"/>
+      <rect x="62" y="110" width="28" height="30" rx="5"/>
+      <path d="M88 112l58-48v122l-58-48z"/>
+      <rect class="face" x="146" y="62" width="9" height="126" rx="4"/>
+    </svg>{% endif %}
+    <div class="copy">
+      <p class="eyebrow">Studio &amp; lighting</p>
+      <h2 class="h2">Good light makes people <em class="lux">stop scrolling.</em></h2>
+      <p class="lede">Softboxes, strobes and a crew that knows where to put them. Your product, your food or your face, lit so it sells.</p>
+    </div>
+  </div>
+</section>
+
+<section id="business">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>For business</p>
+    <h2 class="h2" data-reveal data-split>Ads, reels and a feed that <em class="lux">brings customers.</em></h2>
+    <div class="tiles">
+      {% for t in tiles %}<div class="tile tilt{% if t.img %} photo{% endif %}" data-reveal style="--d:{{ t.delay }}ms">
+        {% if t.img %}<img src="{{ t.img }}" alt="" loading="lazy">{% endif %}<h3>{{ t.name }}</h3><p>{{ t.text }}</p>
+      </div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="packages" class="soft">
+  <div class="wrap">
+    <div class="pk-head">
+      <div><p class="eyebrow" data-reveal>Packages</p><h2 class="h2" data-reveal>Pick a <em class="lux">starting point.</em></h2></div>
+      <div class="seg" role="tablist" aria-label="Package type" data-reveal>
+        <button role="tab" aria-selected="true" hx-get="{% url 'packages_partial' 'event' %}" hx-target="#packs" hx-swap="outerHTML">Events</button>
+        <button role="tab" aria-selected="false" hx-get="{% url 'packages_partial' 'business' %}" hx-target="#packs" hx-swap="outerHTML">Business</button>
+      </div>
+    </div>
+    {% include "public/_packages.html" %}
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow" data-reveal>Book a date</p>
+      <h2 class="h2" data-reveal>Is your date <em class="lux">free?</em></h2>
+      <p class="lede" data-reveal>Tap a day to check it, then send your request. We call you back within a day to confirm details and the advance.</p>
+      <div data-reveal>{% include "public/_calendar.html" %}</div>
+    </div>
+    <div class="ask" data-reveal>
+      <h3>Request your booking</h3>
+      <p class="sub">No payment now. Your date is held once the advance is received.</p>
+      {% include "public/_enquiry.html" %}
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Contact</p>
+    <h2 data-reveal>Tell us <em class="lux">the date.</em></h2>
+    <div class="info">
+      <div data-reveal><p class="eyebrow">Studio</p><strong>{{ studio.address }}</strong><a href="https://www.google.com/maps/search/?api=1&query=Ramshahpath+Putalisadak+Kathmandu" target="_blank" rel="noopener">Open in Google Maps ›</a></div>
+      <div data-reveal style="--d:80ms"><p class="eyebrow">Phone &amp; WhatsApp</p><strong>{{ studio.phone }}</strong><a href="tel:+977{{ studio.phone }}">Call now ›</a></div>
+      <div data-reveal style="--d:160ms"><p class="eyebrow">Web</p><strong>{{ studio.site }}</strong><a href="https://wa.me/{{ studio.whatsapp }}" target="_blank" rel="noopener">Message on WhatsApp ›</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}">
+    <span>© {% now "Y" %} {{ studio.name }} · {{ studio.address }}</span>
+    <a href="{% url 'overview' %}">Studio login</a>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/{{ studio.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.7-2c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.2 1.2-3.8-.3-.4a10.3 10.3 0 0 1-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.3 16 26.3zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script src="{% static 'js/htmx.min.js' %}"></script>
+<script src="{% static 'js/site.js' %}"></script>
+</body>
+</html>

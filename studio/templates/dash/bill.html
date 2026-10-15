@@ -1,0 +1,61 @@
+{% load bs static rc %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ number }} · {{ studio.name }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="{% static 'css/bill.css' %}">
+</head>
+<body>
+<div class="bar">
+  <a href="{% url back %}">← Back</a>
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+</div>
+<article class="bill">
+  <header>
+    <img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}">
+    <div class="from">
+      <b>{{ studio.name }}</b>
+      <span>{{ studio.address }}</span>
+      <span>{{ studio.phone }} · {{ studio.site }}</span>
+      {% if studio.pan %}<span>PAN {{ studio.pan }}</span>{% endif %}
+    </div>
+  </header>
+
+  <div class="title">
+    <h1>{{ title }}</h1>
+    <dl><dt>Bill no.</dt><dd>{{ number }}</dd><dt>Date</dt><dd>{{ date|bs_short }}<br><small>{{ date|ad }}</small></dd></dl>
+  </div>
+
+  <div class="parties">
+    <div><h2>Billed to</h2>{% for line in to %}{% if line %}<p{% if forloop.first %} class="name"{% endif %}>{{ line }}</p>{% endif %}{% endfor %}</div>
+    {% if meta %}<div><h2>Details</h2><dl>{% for k, v in meta %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl></div>{% endif %}
+  </div>
+
+  <table>
+    <thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+    <tbody>
+      {% for l in lines %}<tr><td>{{ l.desc }}{% if forloop.first and extras %}<ul>{% for e in extras %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</td><td class="r">{{ l.qty }}</td><td class="r">{{ l.rate|npr }}</td><td class="r">{{ l.amount|npr }}</td></tr>
+      {% empty %}<tr><td colspan="4">No services added yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+
+  <div class="totals">
+    {% if discount %}<p><span>Subtotal</span><b>{{ subtotal|npr }}</b></p><p><span>Discount</span><b>- {{ discount|npr }}</b></p>{% endif %}
+    <p><span>Total</span><b>{{ total|npr }}</b></p>
+    <p><span>{{ paid_label }}</span><b>{{ paid|npr }}</b></p>
+    <p class="due"><span>Balance due</span><b>{{ balance|npr }}</b></p>
+  </div>
+
+  {% if terms %}<p class="terms">{{ terms }}</p>{% endif %}
+
+  <footer>
+    <div><span></span>Client signature</div>
+    <div><span></span>For {{ studio.name }}</div>
+  </footer>
+  <p class="thanks">Thank you for choosing {{ studio.name }}.</p>
+</article>
+</body>
+</html>

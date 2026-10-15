@@ -1,0 +1,67 @@
+{% extends "dash/base.html" %}
+{% block title %}{{ inv }}{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker"><a href="{% url 'invites' %}">← Invitations</a> · {% if inv.is_live %}Published{% else %}Draft, only you can see it{% endif %}</p><h1>{{ inv.groom_name }} weds {{ inv.bride_name }}</h1></div>
+  <div class="row">
+    <a class="btn" href="{% url 'invite_edit' inv.pk %}">Edit couple &amp; design</a>
+    <a class="btn primary" href="{{ inv.get_absolute_url }}" target="_blank" rel="noopener">Open card ↗</a>
+  </div>
+</header>
+
+<section class="card share rise" style="--d:60ms">
+  <h2>Share</h2>
+  <div class="row">
+    <input id="inviteUrl" class="grow" type="text" value="{{ url }}" readonly>
+    <button class="btn tiny" type="button" data-copy="#inviteUrl">Copy link</button>
+    <a class="btn tiny" href="https://wa.me/?text={{ url|urlencode }}" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+  <label class="field"><span>Personal link for one guest. The card opens with "Dear {name}".</span>
+    <div class="row"><input id="guestName" class="grow" type="text" placeholder="e.g. Hari Mama" data-base="{{ url }}">
+    <input id="guestUrl" class="grow" type="text" readonly value="{{ url }}">
+    <button class="btn tiny" type="button" data-copy="#guestUrl">Copy</button></div>
+  </label>
+</section>
+
+<section class="card flush rise" style="--d:120ms">
+  <h2 class="pad">Ceremonies</h2>
+  {% include "dash/_invite_events.html" %}
+</section>
+
+<section class="card rise" style="--d:180ms">
+  <h2>Photos <span class="count">{{ inv.photos.count }}</span></h2>
+  <form method="post" enctype="multipart/form-data" action="{% url 'invite_photos_add' inv.pk %}" class="row">
+    {% csrf_token %}<input id="images" type="file" name="images" accept="image/*" multiple required>
+    <button class="btn tiny primary" type="submit">Upload photos</button>
+    <small>Pre-wedding and engagement photos. Select several at once.</small>
+  </form>
+  <div class="gallery" style="margin-top:14px">
+    {% for p in inv.photos.all %}<figure><img src="{{ p.image.url }}" alt="" loading="lazy">
+      <button class="btn tiny" hx-post="{% url 'invite_photo_delete' p.pk %}" hx-target="closest figure" hx-swap="outerHTML swap:250ms">Remove</button></figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card flush rise" style="--d:240ms">
+  <h2 class="pad">Guest replies <span class="count">{{ answers|length }}</span> <small style="display:inline">· {{ coming }} guests coming</small></h2>
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Name</th><th>Reply</th><th class="r">Guests</th><th>Wishes</th><th>When</th><th></th></tr></thead>
+    <tbody>
+    {% for a in answers %}<tr>
+      <td><b>{{ a.name }}</b><small>{{ a.phone }}</small></td>
+      <td><span class="pill {% if a.attending == 'yes' %}completed{% elif a.attending == 'maybe' %}enquiry{% else %}cancelled{% endif %}">{{ a.get_attending_display }}</span></td>
+      <td class="r num">{{ a.guests }}</td>
+      <td>{{ a.message|truncatechars:90 }}</td>
+      <td class="nowrap"><small>{{ a.created|timesince }} ago</small></td>
+      <td class="r"><button class="btn tiny" hx-post="{% url 'rsvp_delete' a.pk %}" hx-target="closest tr" hx-swap="outerHTML swap:250ms">Remove</button></td>
+    </tr>{% empty %}<tr><td colspan="6" class="empty">Replies from guests appear here as they arrive.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<form method="post" action="{% url 'invite_delete' inv.pk %}" class="danger rise" data-confirm="Delete this invitation, its photos and all guest replies?">
+  {% csrf_token %}<button class="btn tiny red" type="submit">Delete invitation</button>
+</form>
+{% endblock %}

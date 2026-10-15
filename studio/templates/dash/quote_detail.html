@@ -1,0 +1,62 @@
+{% extends "dash/base.html" %}{% load bs rc %}
+{% block title %}{{ q.number }}{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker"><a href="{% url 'quotes' %}">← Quotations</a> · {{ q.number }} · {{ q.issued|bs_short }} ({{ q.issued|ad }})</p>
+    <h1>{{ q.client_name }}</h1></div>
+  <div class="row">
+    <a class="btn" href="{% url 'quote_edit' q.pk %}">Edit details</a>
+    <a class="btn" href="{% url 'quote_pdf' q.pk %}?view=1" target="_blank" rel="noopener">Preview</a>
+    <a class="btn primary" href="{% url 'quote_pdf' q.pk %}">Download PDF</a>
+  </div>
+</header>
+
+<section class="qsum rise" style="--d:60ms">
+  <div class="stat"><span>Total</span><b>{{ q.total|npr }}</b></div>
+  <div class="stat"><span>Advance to confirm ({{ q.advance_percent }}%)</span><b>{{ q.advance_amount|npr }}</b></div>
+  <div class="stat"><span>Full delivery by</span><b>{% if q.delivery_by %}{{ q.delivery_by|bs_short }}<small style="font-size:13px;font-weight:400">{{ q.delivery_by|ad }}</small>{% else %}{{ q.delivery_days }} days{% endif %}</b></div>
+  <div class="stat"><span>Status</span>
+    <div class="row">{% for key, label in statuses %}<form method="post" action="{% url 'quote_status' q.pk key %}">{% csrf_token %}<button class="btn tiny{% if q.status == key %} primary{% endif %}" type="submit">{{ label }}</button></form>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="card rise" style="--d:100ms">
+  <div class="qinfo">
+    <div><span>Client</span><b>{{ q.client_name }}</b><small>{{ q.phone }}{% if q.email %} · {{ q.email }}{% endif %}{% if q.address %} · {{ q.address }}{% endif %}</small></div>
+    <div><span>Side</span><b>{{ q.get_side_display }}</b><small>{{ q.couple|default:"—" }}</small></div>
+    <div><span>Quotation for</span><b>{{ q.title }}</b><small>{% if q.package %}{{ q.package.name }} package · {% endif %}{{ q.team|default:"Team not set" }}</small></div>
+  </div>
+  {% if q.include_list %}<div class="qinc"><span>Package includes</span><ul>{% for i in q.include_list %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+</section>
+
+<section class="card flush rise" style="--d:140ms">
+  <h2 class="pad">Events</h2>
+  {% include "dash/_quote_events.html" %}
+</section>
+
+<section class="card flush rise" style="--d:180ms">
+  <h2 class="pad">Price</h2>
+  {% include "dash/_quote_items.html" %}
+</section>
+
+<section class="card rise" style="--d:220ms">
+  <h2>Delivery, notes &amp; terms</h2>
+  <p>Full delivery within <b>{{ q.delivery_days }} days</b> of the last event{% if q.delivery_by %}, by <b>{{ q.delivery_by|bs }}</b> ({{ q.delivery_by|date:"l, j F Y" }}){% endif %}. <span class="mute">{{ q.delivery_note }}</span></p>
+  <ul class="terms">{% for t in q.term_list %}<li>{{ t }}</li>{% endfor %}</ul>
+  <p class="mute small">Change these with "Edit details".</p>
+</section>
+
+<section class="card rise share" style="--d:260ms">
+  <h2>Send to the client</h2>
+  <p class="mute small">Download the PDF, then send it on WhatsApp with this message.</p>
+  <div class="row">
+    <a class="btn tiny primary" href="https://wa.me/977{{ q.phone }}?text={{ wa_text|urlencode }}" target="_blank" rel="noopener">Open WhatsApp chat with {{ q.client_name }}</a>
+    {% if q.booking %}<a class="btn tiny" href="{% url 'booking_edit' q.booking.pk %}">Open the booking</a>
+    {% else %}<form method="post" action="{% url 'quote_to_booking' q.pk %}">{% csrf_token %}<button class="btn tiny" type="submit">Client agreed: make it a booking</button></form>{% endif %}
+  </div>
+</section>
+
+<form method="post" action="{% url 'quote_delete' q.pk %}" class="danger rise" data-confirm="Delete this quotation?">
+  {% csrf_token %}<button class="btn tiny red" type="submit">Delete quotation</button>
+</form>
+{% endblock %}

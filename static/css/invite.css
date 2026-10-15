@@ -1,0 +1,276 @@
+/* Wedding card. Temple doors, a marigold toran, brass diyas and gold line-work.
+   Three themes share one set of tokens: sindoor (default), emerald, marigold. */
+:root{
+  color-scheme:dark;
+  --deep:#5a0b14; --deep2:#33060b; --ink:#fbf1e1; --muted:rgba(251,241,225,.72); --gold:#d9a441; --gold2:#f4d58d;
+  --accent:#f08a24; --card:rgba(255,236,200,.06); --line:rgba(217,164,65,.38);
+  --dev:"Mukta","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;
+  --devb:"Mukta","Noto Sans Devanagari",sans-serif;
+  --script:"Playfair Display",Georgia,"Times New Roman",serif;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+.t-emerald{--deep:#0f3d2f;--deep2:#072219;--accent:#e9a23b}
+.t-marigold{color-scheme:light;--deep:#fbf0d9;--deep2:#f1dcae;--ink:#4b0d14;--muted:rgba(75,13,20,.72);--gold:#b0741a;--gold2:#8f1d1d;--accent:#d9531e;--card:rgba(255,255,255,.6);--line:rgba(176,116,26,.42)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html{overflow-x:clip}
+body{margin:0;color:var(--ink);font:400 18px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 50% 0,color-mix(in srgb,var(--deep) 70%,#fff 8%),transparent 60%),
+    radial-gradient(circle,var(--line) 1px,transparent 1.6px) 0 0/26px 26px,
+    var(--deep)}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3,p,ol,blockquote{margin:0}
+ol{padding:0;list-style:none}
+img{max-width:100%;display:block}
+a{color:inherit}
+.dev{font-family:var(--dev);font-weight:600;letter-spacing:0}
+.message .big{font-weight:400;line-height:1.75}
+.script{font-family:var(--script);font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:980px;margin-inline:auto;padding-inline:20px}
+section{padding-block:clamp(64px,10vw,110px)}
+.title{text-align:center;font-size:clamp(32px,6vw,48px);color:var(--gold2);margin-bottom:clamp(28px,5vw,48px)}
+.big{font-size:clamp(22px,3.6vw,30px);line-height:1.6}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+/* reveal on scroll */
+[data-r]{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0ms)}
+[data-r].in{opacity:1;transform:none;filter:none}
+
+/* lotus divider */
+.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:28px}
+.divider span{height:1px;flex:1;max-width:160px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.divider svg,.knot svg{width:84px;height:28px;fill:var(--gold)}
+
+/* mandala line-work (drawn by invite.js) */
+[data-mandala] svg{width:100%;height:100%;display:block}
+.mandala-line{fill:none;stroke:var(--gold);stroke-width:.7}
+.mandala-dot{fill:var(--gold)}
+
+/* ---------------- Gate ---------------- */
+.gate{position:fixed;inset:0;z-index:50;perspective:1800px;display:grid;place-items:center;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50.2%;background:
+  radial-gradient(circle,var(--line) 1px,transparent 1.7px) 0 0/18px 18px,
+  linear-gradient(180deg,var(--deep),var(--deep2));
+  transition:transform 1.7s cubic-bezier(.65,0,.25,1),filter 1.7s;backface-visibility:hidden;overflow:hidden}
+.door.l{left:0;transform-origin:left center;box-shadow:inset -2px 0 0 var(--gold)}
+.door.r{right:0;transform-origin:right center;box-shadow:inset 2px 0 0 var(--gold)}
+.door-in{position:absolute;inset:16px;border:2px solid var(--gold);outline:1px solid var(--line);outline-offset:6px}
+.door-arch{position:absolute;left:12%;right:12%;top:8%;height:34%;border:1px solid var(--line);border-bottom:0;border-radius:999px 999px 0 0}
+.door.l .door-in{right:10px}.door.r .door-in{left:10px}
+.door-mandala{position:absolute;width:min(78vh,150vw);aspect-ratio:1;top:50%;transform:translateY(-50%);opacity:.5;animation:spin 120s linear infinite}
+.door.l .door-mandala{right:0;translate:50% 0}
+.door.r .door-mandala{left:0;translate:-50% 0}
+.knob{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,var(--gold) 55%,#6b4a12);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.door.l .knob{right:22px}.door.r .knob{left:22px}
+.gate-card{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:10px;padding:34px 26px;width:min(420px,88vw);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--deep2) 92%,transparent),transparent);transition:opacity .7s,transform .9s var(--ease)}
+.om{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:38px;line-height:1;color:var(--deep2);
+  background:radial-gradient(circle at 35% 30%,#fff2c2,var(--gold) 60%,#7a5414);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 25%,transparent),0 0 40px color-mix(in srgb,var(--gold) 45%,transparent);animation:glow 3s ease-in-out infinite}
+.t-marigold .om{color:#fff8e7}
+.ganesh{font-size:18px;color:var(--gold2);letter-spacing:.04em}
+.guest{position:relative;display:grid;justify-items:center;gap:2px;margin:6px 0 4px;padding:14px 34px 12px;border:1px solid var(--gold);border-radius:16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 22%,transparent),color-mix(in srgb,var(--gold) 6%,transparent));box-shadow:0 0 30px color-mix(in srgb,var(--gold) 30%,transparent);animation:guestIn 1s var(--ease) .3s both}
+.guest::before,.guest::after{content:"";position:absolute;top:50%;width:9px;height:9px;rotate:45deg;background:var(--gold);translate:0 -50%}
+.guest::before{left:-5px}.guest::after{right:-5px}
+.guest>span{font-size:18px;color:var(--gold2)}
+.guest-name{font:italic 700 clamp(34px,9vw,48px)/1.2 var(--script);padding-inline:.2em;
+  background:linear-gradient(100deg,var(--gold2) 20%,#fff8e1 40%,var(--gold2) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.5s linear infinite}
+.t-marigold .guest-name{background-image:linear-gradient(100deg,#8f1d1d 20%,#e0a040 40%,#8f1d1d 60%)}
+.guest small{font-size:15px;color:var(--muted)}
+.guest-line{font-size:20px}
+.guest-line mark{background:none;color:var(--gold2);font:italic 700 26px/1 var(--script);padding:0 .25em;position:relative}
+.guest-line mark::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@keyframes shimmer{to{background-position:-250% 0}}
+@keyframes guestIn{from{opacity:0;transform:scale(.9)}}
+.shubh{font-size:clamp(34px,8vw,46px);color:var(--gold2);line-height:1.1}
+.gate-names{font:600 clamp(36px,10vw,54px)/1.1 var(--script);display:grid}
+.gate-names em{font:italic 500 22px var(--serif);color:var(--gold)}
+.gate-date{letter-spacing:.3em;font-size:15px;color:var(--muted)}
+.open-btn{margin-top:14px;display:grid;gap:2px;justify-items:center;border:1px solid var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 16%,transparent);
+  border-radius:999px;padding:12px 30px;cursor:pointer;font:inherit;position:relative;transition:transform .3s var(--ease),background .3s}
+.open-btn .dev{font-size:22px;color:var(--gold2)}
+.open-btn small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.open-btn::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:1px solid var(--gold);animation:ping 2.2s ease-out infinite}
+.open-btn:hover{transform:scale(1.05);background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.opening .gate-card{opacity:0;transform:scale(.92) translateY(-10px)}
+.opening .door.l{transform:rotateY(-108deg);filter:brightness(.5)}
+.opening .door.r{transform:rotateY(108deg);filter:brightness(.5)}
+.gate.gone{display:none}
+
+/* ---------------- Petals and music ---------------- */
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.music{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);cursor:pointer;
+  background:color-mix(in srgb,var(--deep2) 85%,transparent);backdrop-filter:blur(8px);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.disc{width:34px;height:34px;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#111 2px 4px);box-shadow:0 0 0 2px var(--gold);position:relative}
+.disc::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--accent)}
+.music.playing .disc{animation:spin 3s linear infinite}
+.bars{position:absolute;bottom:-10px;display:flex;gap:2px;align-items:flex-end;height:10px}
+.bars i{width:3px;height:3px;background:var(--gold);border-radius:2px}
+.music.playing .bars i{animation:eq .9s ease-in-out infinite alternate}
+.music.playing .bars i:nth-child(2){animation-delay:.2s}.music.playing .bars i:nth-child(3){animation-delay:.45s}.music.playing .bars i:nth-child(4){animation-delay:.1s}
+
+/* ---------------- Hero ---------------- */
+.hero{min-height:100svh;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center;padding:150px 20px 90px;position:relative;overflow:hidden}
+[data-h]{opacity:0;transform:translateY(24px);filter:blur(8px)}
+.open [data-h]{animation:rise 1.2s var(--ease) forwards;animation-delay:calc(.5s + var(--i)*.18s)}
+.arch{width:min(300px,70vw);aspect-ratio:3/4;padding:8px;border:2px solid var(--gold);border-radius:999px 999px 16px 16px;position:relative;margin-block:10px}
+.arch::before{content:"";position:absolute;inset:-13px;border:1px solid var(--line);border-radius:999px 999px 22px 22px}
+.arch::after{content:"";position:absolute;left:50%;top:-30px;width:16px;height:16px;translate:-50% 0;rotate:45deg;background:var(--gold)}
+.arch img,.arch-empty{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 10px 10px}
+.arch img{animation:kb 20s ease-in-out infinite alternate}
+.arch-empty{display:grid;place-items:center;background:var(--card);overflow:hidden}
+.arch-empty div{width:90%;aspect-ratio:1;animation:spin 80s linear infinite}
+.hero .shubh{margin-top:6px}
+.names{display:grid;font-weight:400;line-height:1}
+.names .script{font-size:clamp(44px,11vw,86px);color:var(--gold2);padding-inline:.15em;clip-path:inset(-30% 100% -30% -10%)}
+.open .names .script{animation:write 1.6s ease-in-out forwards;animation-delay:1.2s}
+.open .names .script:last-child{animation-delay:2s}
+.weds{font:italic 500 20px var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px}
+.names-local{font-size:clamp(22px,4vw,30px)}
+.names-local b{color:var(--gold);font-weight:400}
+.hero-date{display:grid;gap:2px;font-size:20px;letter-spacing:.04em}
+.hero-date .dev{font-size:18px;color:var(--gold2)}
+.scroll-cue{width:24px;height:38px;border:1px solid var(--gold);border-radius:14px;position:relative;margin-top:18px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;border-radius:2px;background:var(--gold);translate:-50% 0;animation:cue 1.8s ease-in-out infinite}
+
+/* toran: strings of marigold with mango leaves, swaying */
+.toran{position:absolute;top:0;left:0;right:0;height:130px;display:flex;justify-content:space-between;padding-inline:4px;pointer-events:none}
+.toran::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#2f7d32 0 14px,#3f9a3d 14px 22px);border-bottom:2px solid var(--gold);z-index:1}
+.strand{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway var(--t,3s) ease-in-out infinite alternate;animation-delay:var(--dl,0s);padding-top:8px}
+.strand::before{content:"";position:absolute;top:8px;width:1px;height:calc(100% - 14px);background:rgba(255,255,255,.25)}
+.strand i{width:var(--s,15px);height:var(--s,15px);border-radius:50%;margin-top:-2px;position:relative;
+  background:radial-gradient(circle at 35% 30%,#ffe18a,#f39c12 55%,#b4440b);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.strand i:nth-child(even){background:radial-gradient(circle at 35% 30%,#fff1a8,#f2c200 55%,#a86e00)}
+.strand .rose{background:radial-gradient(circle at 35% 30%,#ff9db0,#d6183f 55%,#7a0b22)!important}
+.strand b{width:12px;height:22px;margin-top:-2px;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#5cb85c,#1f6b2a);rotate:45deg}
+
+/* ---------------- Message, couple ---------------- */
+.message{text-align:center;display:grid;gap:22px;max-width:760px}
+.message .en{font-style:italic;color:var(--muted);font-size:21px}
+.couple{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;text-align:center}
+.person{display:grid;justify-items:center;gap:6px}
+.portrait{width:min(230px,62vw);aspect-ratio:1;position:relative;display:grid;place-items:center;margin-bottom:14px}
+.portrait .ring{position:absolute;inset:-16%;animation:spin 70s linear infinite;opacity:.8}
+.person:last-child .portrait .ring{animation-direction:reverse}
+.portrait img,.initial{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--gold);position:relative;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.initial{display:grid;place-items:center;font:600 84px var(--script);color:var(--gold2);background:var(--card)}
+.role{font-size:22px;color:var(--gold)}
+.person h3{font-size:clamp(34px,6vw,46px);line-height:1.1;color:var(--gold2)}
+.person .local{font-size:22px}
+.parents{color:var(--muted);font-size:17px;max-width:30ch}
+.knot svg{width:70px;height:70px}
+@media (max-width:700px){.couple{grid-template-columns:1fr}.knot{order:0}}
+
+/* ---------------- Countdown with diyas ---------------- */
+.countdown{text-align:center;display:grid;gap:26px;justify-items:center}
+.cd-head{display:flex;align-items:flex-end;gap:22px}
+.cd-head h2{font-size:clamp(30px,6vw,44px);color:var(--gold2)}
+.diya{width:46px;height:52px;position:relative;display:block}
+.diya::before{content:"";position:absolute;bottom:0;left:0;right:0;height:20px;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(#e5a83c,#8a5a12);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.diya::after{content:"";position:absolute;left:50%;bottom:17px;width:14px;height:26px;translate:-50% 0;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;
+  background:radial-gradient(circle at 50% 75%,#fff 0 18%,#ffd34d 35%,#ff8a1f 70%,transparent 72%);filter:drop-shadow(0 0 10px #ffb347);transform-origin:50% 100%;animation:flame .18s ease-in-out infinite alternate}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(560px,100%)}
+.cd div{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 6px;display:grid;gap:2px}
+.cd b{font:600 clamp(32px,7vw,52px)/1 var(--script);font-variant-numeric:tabular-nums;color:var(--gold2);display:inline-block}
+.cd b.flip{animation:flip .45s var(--ease)}
+.cd span{font-size:16px;color:var(--muted)}
+.cd-done{font-size:28px;color:var(--gold2)}
+
+/* ---------------- Ceremonies timeline ---------------- */
+.timeline{position:relative;display:grid;gap:34px}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.ev{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.ev .dot{position:absolute;left:50%;top:30px;width:16px;height:16px;translate:-50% 0;rotate:45deg;background:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 22%,transparent)}
+.ev .ev-card{grid-column:1;text-align:right}
+.ev:nth-child(even) .ev-card{grid-column:2;text-align:left}
+.ev-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 24px 20px;display:grid;gap:4px;transition:transform .5s var(--ease),box-shadow .5s}
+.ev-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.ev-card::before,.ev-card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--gold)}
+.ev-card::before{top:8px;left:8px;border-right:0;border-bottom:0}
+.ev-card::after{bottom:8px;right:8px;border-left:0;border-top:0}
+.ev.main .ev-card{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.ev-local{font-size:clamp(30px,5vw,40px);color:var(--gold2);line-height:1.2}
+.ev-en{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.ev-date{font-size:20px;font-weight:600;margin-top:8px}
+.ev-bs{font-size:18px;color:var(--gold)}
+.ev-venue{color:var(--muted);font-size:18px}
+.ev-venue b{color:var(--ink)}
+.ev-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:inherit}
+.ev:nth-child(odd) .ev-actions{justify-content:flex-end}
+.ev-actions a{text-decoration:none;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;transition:background .3s,border-color .3s}
+.ev-actions a:hover{background:color-mix(in srgb,var(--gold) 20%,transparent);border-color:var(--gold)}
+@media (max-width:700px){
+  .timeline::before{left:10px}
+  .ev{grid-template-columns:1fr;padding-left:34px;gap:0}
+  .ev .dot{left:10px}
+  .ev .ev-card,.ev:nth-child(even) .ev-card{grid-column:1;text-align:left}
+  .ev:nth-child(odd) .ev-actions{justify-content:flex-start}
+}
+
+/* ---------------- Album + lightbox ---------------- */
+.album{columns:3 220px;column-gap:14px}
+.ph{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;break-inside:avoid;border:1px solid var(--line)}
+.ph img{width:100%;transition:transform .8s var(--ease),filter .8s}
+.ph:hover img{transform:scale(1.06);filter:saturate(1.15)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:20px;animation:fade .3s}
+.lb img{max-height:86vh;max-width:100%;border-radius:12px;animation:zoom .4s var(--ease)}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:28px;line-height:1;cursor:pointer}
+.lb-x{top:18px;right:18px}.lb-p{left:12px;top:50%}.lb-n{right:12px;top:50%}
+
+/* ---------------- RSVP + wishes ---------------- */
+.rsvp-card{max-width:620px;margin-inline:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,34px)}
+.rsvp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rsvp .wide,.rsvp .send{grid-column:1/-1}
+.rsvp .f{display:grid;gap:6px;min-width:0}
+.rsvp .f span{font-size:15px;color:var(--muted)}
+.rsvp input,.rsvp select,.rsvp textarea{width:100%;font:500 18px var(--serif);color:var(--ink);background:color-mix(in srgb,var(--deep2) 50%,transparent);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.t-marigold .rsvp input,.t-marigold .rsvp select,.t-marigold .rsvp textarea{background:#fffaf0}
+.rsvp input:focus,.rsvp select:focus,.rsvp textarea:focus{outline:0;border-color:var(--gold2)}
+.rsvp em{font-style:normal;color:#ff9a8a;font-size:15px}
+.t-marigold .rsvp em{color:#b3261e}
+.send{font:600 18px var(--serif);letter-spacing:.06em;border:0;border-radius:999px;padding:14px;cursor:pointer;color:var(--deep2);background:linear-gradient(135deg,var(--gold2),var(--gold));transition:transform .3s var(--ease),box-shadow .3s}
+.t-marigold .send{color:#fff8e7}
+.send:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.rsvp-done{display:grid;justify-items:center;gap:10px;text-align:center}
+.tick{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));position:relative;animation:pop .6s var(--ease)}
+.tick::after{content:"";position:absolute;left:21px;top:20px;width:22px;height:12px;border-left:3px solid var(--deep2);border-bottom:3px solid var(--deep2);rotate:-45deg}
+.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.wishes:empty::before{content:"Be the first to send your wishes.";grid-column:1/-1;text-align:center;color:var(--muted);font-style:italic}
+.wish{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 16px;position:relative}
+.wish::before{content:"“";position:absolute;top:-8px;left:14px;font:400 64px/1 var(--serif);color:var(--gold)}
+.wish p{font-style:italic}
+.wish cite{display:block;margin-top:8px;font-style:normal;color:var(--gold2);font-weight:600}
+.swap{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.swap.htmx-added{opacity:0;transform:translateY(12px)}
+
+/* ---------------- Footer ---------------- */
+.foot{text-align:center;padding:40px 20px 110px;display:grid;gap:10px;justify-items:center}
+.foot-names{font-size:clamp(32px,7vw,48px);color:var(--gold2);line-height:1.2}
+.contact{color:var(--muted)}
+.credit{margin-top:26px;display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;transition:opacity .3s}
+.credit:hover{opacity:1}
+.credit img{width:120px;height:auto}
+
+@keyframes spin{to{rotate:360deg}}
+@keyframes glow{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--gold) 12%,transparent),0 0 60px color-mix(in srgb,var(--gold) 60%,transparent)}}
+@keyframes ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.25)}}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes write{to{clip-path:inset(-30% -10% -30% -10%)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes cue{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:20px}}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes flame{from{transform:scaleY(1) rotate(-2deg)}to{transform:scaleY(1.12) rotate(2deg)}}
+@keyframes flip{from{transform:translateY(-40%);opacity:0}}
+@keyframes eq{from{height:3px}to{height:10px}}
+@keyframes fade{from{opacity:0}}
+@keyframes zoom{from{transform:scale(.92);opacity:0}}
+@keyframes pop{from{transform:scale(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-r],[data-h]{opacity:1;transform:none;filter:none}
+  .names .script{clip-path:none}
+}

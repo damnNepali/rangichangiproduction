@@ -1,0 +1,9 @@
+{% load rc %}<div class="packs swap" id="packs">
+  {% for p in packages %}<article class="pack tilt">
+    {% if p.image %}<img class="pack-img" src="{{ p.image.url }}" alt="{{ p.name }}" loading="lazy">{% endif %}
+    <div><h3>{{ p.name }}</h3><p class="for">{{ p.tagline }}</p></div>
+    <p class="price">{{ p.price|npr }}{% if p.unit %}<small>{{ p.unit }}</small>{% endif %}</p>
+    <ul>{% for line in p.include_list %}<li>{{ line }}</li>{% endfor %}</ul>
+    <a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/{{ studio.whatsapp }}?text={{ 'Namaste, I would like to know about the '|add:p.name|add:' package.'|urlencode }}">Ask about this package</a>
+  </article>{% empty %}<p class="lede">We are updating our packages. Message us on WhatsApp for a quote.</p>{% endfor %}
+</div>

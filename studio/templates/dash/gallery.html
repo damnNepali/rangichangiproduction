@@ -1,0 +1,63 @@
+{% extends "dash/base.html" %}
+{% block title %}Gallery{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker">Everything on the public gallery page · {{ total }} photos · {{ videos|length }} videos</p><h1>Gallery</h1></div>
+  <a class="btn" href="{% url 'gallery' %}" target="_blank" rel="noopener">View gallery page ↗</a>
+</header>
+
+<section class="card rise" style="--d:60ms">
+  <h2>Add photos</h2>
+  <form method="post" enctype="multipart/form-data" action="{% url 'gallery_add' %}" class="additem flat">
+    {% csrf_token %}
+    <label class="field grow"><span>Photos (select many at once)</span><input id="gallery-images" type="file" name="images" accept="image/*" multiple required></label>
+    <label class="field"><span>Type</span>{{ gallery_form.category }}</label>
+    <label class="field grow"><span>Title (optional, used for all)</span>{{ gallery_form.title }}</label>
+    <label class="check">{{ gallery_form.featured }} <span>Also on the homepage</span></label>
+    <button class="btn primary" type="submit">Upload photos</button>
+  </form>
+</section>
+
+<section class="rise" style="--d:100ms">
+  <div class="row between">
+    <h2 class="section">Photos</h2>
+    <form method="get" class="row"><select id="cat" name="cat" onchange="this.form.submit()" aria-label="Show type">
+      <option value="">All types</option>{% for k, l in cats %}<option value="{{ k }}" {% if cat == k %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select></form>
+  </div>
+  <form method="post" action="{% url 'photos_bulk_delete' %}" id="bulk" data-confirm="Delete the selected photos for good?">
+    {% csrf_token %}
+    <div class="bulkbar"><span id="selcount">0 selected</span><button class="btn tiny red" type="submit">Delete selected</button></div>
+  </form>
+  <div class="pgrid">
+    {% for g in page %}{% include "dash/_photo_card.html" %}{% empty %}<p class="empty">No photos yet. Upload some above.</p>{% endfor %}
+  </div>
+  {% if page.has_other_pages %}<div class="row" style="justify-content:center;margin-top:18px">
+    {% if page.has_previous %}<a class="btn tiny" href="?cat={{ cat }}&page={{ page.previous_page_number }}">‹ Newer</a>{% endif %}
+    <span class="mute small">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn tiny" href="?cat={{ cat }}&page={{ page.next_page_number }}">Older ›</a>{% endif %}
+  </div>{% endif %}
+</section>
+
+<section class="card rise" id="videos" style="--d:140ms">
+  <h2>Videos</h2>
+  <p class="mute small">Paste a YouTube link for full films (fast and free to stream), or upload a short MP4 clip.</p>
+  <form method="post" enctype="multipart/form-data" action="{% url 'video_add' %}" class="additem flat">
+    {% csrf_token %}
+    <label class="field grow"><span>Title</span>{{ video_form.title }}</label>
+    <label class="field"><span>Type</span>{{ video_form.category }}</label>
+    <label class="field grow"><span>YouTube link</span>{{ video_form.youtube_url }}</label>
+    <label class="field"><span>Or MP4 file</span>{{ video_form.file }}</label>
+    <label class="field"><span>Cover image (optional)</span>{{ video_form.thumbnail }}</label>
+    <button class="btn primary" type="submit">Add video</button>
+  </form>
+  <div class="vlist">
+    {% for v in videos %}<article class="vitem">
+      <div class="vthumb">{% if v.cover_url %}<img src="{{ v.cover_url }}" alt="">{% elif v.file %}<video src="{{ v.file.url }}#t=1" muted preload="metadata"></video>{% endif %}</div>
+      <div class="grow"><b>{{ v.title }}</b><small>{{ v.get_category_display }} · {% if v.youtube_id %}YouTube{% else %}Uploaded file{% endif %}</small></div>
+      <a class="btn tiny" href="{% url 'video_edit' v.pk %}">Edit</a>
+      <button class="btn tiny red" hx-post="{% url 'video_delete' v.pk %}" hx-target="closest .vitem" hx-swap="outerHTML swap:250ms" hx-confirm="Delete this video?">Delete</button>
+    </article>{% empty %}<p class="empty">No videos yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
