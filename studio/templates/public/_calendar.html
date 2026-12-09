@@ -6,8 +6,8 @@
   </header>
   <div class="grid7">
     {% for d in day_names %}<span>{{ d }}</span>{% endfor %}
-    {% for week in weeks %}{% for c in week %}{% if c.in_month %}<button type="button" class="{% if c.booked %}bk{% endif %}{% if c.today %} now{% endif %}" {% if c.past %}disabled{% endif %} aria-label="{{ c.date|bs_short }}, {{ c.date|ad }}{% if c.booked %}, booked{% endif %}" hx-get="{% url 'day_partial' %}?d={{ c.date|date:'Y-m-d' }}" hx-target="#calMsg"><b>{{ c.bs_day }}</b><small>{{ c.date.day }}</small></button>{% else %}<div></div>{% endif %}{% endfor %}{% endfor %}
+    {% for week in weeks %}{% for c in week %}{% if c.in_month %}<button type="button" class="{% if c.state == 'full' %}bk{% elif c.state == 'limited' %}lt{% endif %}{% if c.today %} now{% endif %}" {% if c.past %}disabled{% endif %} aria-label="{{ c.date|bs_short }}, {{ c.date|ad }}{% if c.state == 'full' %}, fully booked{% elif c.state == 'limited' %}, one event booked, can take more{% endif %}" hx-get="{% url 'day_partial' %}?d={{ c.date|date:'Y-m-d' }}" hx-target="#calMsg"><b>{{ c.bs_day }}</b><small>{{ c.date.day }}</small></button>{% else %}<div></div>{% endif %}{% endfor %}{% endfor %}
   </div>
-  <div class="key"><span><i></i>Free</span><span><i class="b"></i>Booked</span><span class="mute-note">Big: Nepali date · small: English date</span></div>
+  <div class="key"><span><i></i>Free</span><span><i class="l"></i>Few slots left</span><span><i class="b"></i>Fully booked</span><span class="mute-note">Big: Nepali date · small: English date</span></div>
   <p class="msg" id="calMsg" aria-live="polite">Tap a date to check it.</p>
 </div>

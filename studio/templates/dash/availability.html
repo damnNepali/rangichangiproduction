@@ -1,0 +1,25 @@
+{% extends "dash/base.html" %}{% load bs %}
+{% block title %}Availability{% endblock %}
+{% block content %}
+<header class="top rise">
+  <div><p class="kicker">What the booking calendar on the website shows</p><h1>Availability</h1></div>
+  <a class="btn" href="{% url 'home' %}#book" target="_blank" rel="noopener">See it on the website ↗</a>
+</header>
+
+<section class="card rise" style="--d:60ms">
+  <p class="mute small">1. Choose what to mark &nbsp;·&nbsp; 2. Tap the dates. Each tap saves straight away.</p>
+  <div class="amodes" role="radiogroup" aria-label="What to mark">
+    {% for v, label in modes %}<label class="amode {{ v }}"><input type="radio" name="mode" value="{{ v }}" {% if forloop.first %}checked{% endif %}><i></i><span>{{ label }}</span></label>{% endfor %}
+  </div>
+  <p class="mute small ahelp"><b>Free</b> shows a date as open even if it has a booking. <b>Automatic</b> removes your mark, so confirmed bookings decide again.</p>
+  {% include "dash/_avail_month.html" %}
+</section>
+
+<section class="card rise" style="--d:120ms">
+  <h2>Upcoming dates you marked</h2>
+  {% if marked %}<ul class="amarked">
+    {% for m in marked %}<li id="am-{{ m.pk }}"><span class="pill {{ m.status }}">{{ m.get_status_display }}</span><b>{{ m.date|bs }}</b><span class="mute">{{ m.date|ad }}</span>
+      <button class="btn tiny" hx-post="{% url 'availability_set' %}" hx-vals='{"date": "{{ m.date|date:'Y-m-d' }}", "mode": "auto", "from": "list"}' hx-target="#am-{{ m.pk }}" hx-swap="outerHTML">Remove</button></li>{% endfor %}
+  </ul>{% else %}<p class="empty">Nothing marked yet. Dates with confirmed bookings still show as booked on their own.</p>{% endif %}
+</section>
+{% endblock %}

@@ -205,9 +205,14 @@ section.soft{background:var(--soft)}
 .grid7 button.bk{color:var(--red);text-decoration:line-through}
 .grid7 button.on{background:var(--ink);color:#fff}
 .grid7 button.bk.on{background:var(--red);color:#fff}
-.key{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:14px}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--mute);margin-top:14px}
 .key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--ink)}
 .key i.b{background:var(--red)}
+.key i.l{background:#e09a1a}
+.grid7 button.lt{position:relative;color:#b8740a}
+.grid7 button.lt::after{content:"";position:absolute;left:50%;bottom:9%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e09a1a}
+.grid7 button.lt.on{background:#e09a1a;color:#fff}
+.grid7 button.lt.on::after{background:#fff}
 .cal .msg{margin-top:12px;font-size:15px;color:var(--mute);min-height:3em}
 .cal .msg b{color:var(--ink);font-weight:600}
 .link{font:600 15px var(--sans);color:var(--gold);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}

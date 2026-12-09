@@ -1,0 +1,7 @@
+{% load bs %}<button type="button" id="ad-{{ c.date|date:'Ymd' }}" class="aday {{ c.state|default:'open' }}{% if c.manual %} hand{% endif %}{% if c.today %} today{% endif %}{% if c.past %} past{% endif %}"
+  hx-post="{% url 'availability_set' %}" hx-vals='{"date": "{{ c.date|date:'Y-m-d' }}"}' hx-include="[name=mode]" hx-target="this" hx-swap="outerHTML"
+  title="{{ c.date|bs_short }} ({{ c.date|ad }})">
+  <span class="nums"><b>{{ c.bs_day }}</b><small>{{ c.date.day }}</small></span>
+  <span class="st">{% if c.state == 'full' %}Fully booked{% elif c.state == 'limited' %}Can take more{% else %}Free{% endif %}</span>
+  <span class="src">{% if c.manual %}set by you{% elif c.count %}{{ c.count }} booking{{ c.count|pluralize }}{% endif %}</span>
+</button>

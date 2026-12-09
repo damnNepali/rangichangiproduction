@@ -15,6 +15,7 @@
   <nav>
     <a href="{% url 'overview' %}" class="{% if nav == 'overview' %}on{% endif %}">Overview</a>
     <a href="{% url 'bookings' %}" class="{% if nav == 'bookings' %}on{% endif %}">Bookings</a>
+    <a href="{% url 'availability' %}" class="{% if nav == 'availability' %}on{% endif %}">Availability</a>
     <a href="{% url 'quotes' %}" class="{% if nav == 'quotes' %}on{% endif %}">Quotations</a>
     <a href="{% url 'invites' %}" class="{% if nav == 'invites' %}on{% endif %}">Invitations</a>
     <a href="{% url 'invoices' %}" class="{% if nav == 'invoices' %}on{% endif %}">Business bills</a>

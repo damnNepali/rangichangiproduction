@@ -310,3 +310,65 @@ def gallery_delete(request, pk):
     photo.image.delete(save=False)
     photo.delete()
     return HttpResponse("")  # HTMX removes the card
+
+
+# ---------- Availability (what the website calendar shows) ----------
+
+AVAIL_MODES = [("full", "Fully booked"), ("limited", "1 booked, can take more"), ("free", "Free"), ("auto", "Automatic")]
+
+
+def _avail_cell(day, today, states, manual, counts):
+    return {"date": day, "state": states.get(day, ""), "manual": manual.get(day, ""), "count": counts.get(day, 0),
+            "past": day < today}
+
+
+def _avail_month(request):
+    from collections import Counter
+
+    from .availability import day_states, manual_states
+    today = timezone.localdate()
+    year, month = cal.read_month(request, today)
+    ctx = cal.month_context(year, month, today, {})
+    first, last = ctx["first_ad"], ctx["last_ad"]
+    states, manual = day_states(first, last), manual_states(first, last)
+    counts = Counter(Booking.objects.filter(event_date__range=(first, last), status__in=["confirmed", "completed"])
+                     .values_list("event_date", flat=True))
+    for week in ctx["weeks"]:
+        for c in week:
+            if c.get("in_month"):
+                c.update(_avail_cell(c["date"], today, states, manual, counts))
+    return ctx
+
+
+@login_required
+def availability(request):
+    from .models import DayStatus
+    ctx = _avail_month(request)
+    if _hx(request):
+        return render(request, "dash/_avail_month.html", ctx)
+    marked = DayStatus.objects.filter(date__gte=timezone.localdate()).exclude(status=DayStatus.FREE)[:40]
+    return render(request, "dash/availability.html", {"nav": "availability", "modes": AVAIL_MODES, "marked": marked, **ctx})
+
+
+@login_required
+@require_POST
+def availability_set(request):
+    """HTMX: mark one date with the chosen mode and return its updated cell."""
+    from .availability import day_states, manual_states
+    from .models import DayStatus
+    try:
+        day = datetime.date.fromisoformat(request.POST.get("date", ""))
+    except ValueError:
+        return HttpResponse(status=400)
+    mode = request.POST.get("mode", "full")
+    if mode == "auto":
+        DayStatus.objects.filter(date=day).delete()
+    elif mode in dict(DayStatus.STATUS):
+        DayStatus.objects.update_or_create(date=day, defaults={"status": mode})
+    if request.POST.get("from") == "list":
+        return HttpResponse("")
+    today = timezone.localdate()
+    count = Booking.objects.filter(event_date=day, status__in=["confirmed", "completed"]).count()
+    c = _avail_cell(day, today, day_states(day, day), manual_states(day, day), {day: count})
+    c.update({"in_month": True, "bs_day": B.np_num(B.to_bs(day).day), "today": day == today})
+    return render(request, "dash/_avail_cell.html", {"c": c})

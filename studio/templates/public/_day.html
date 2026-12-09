@@ -1,3 +1,4 @@
 {% load bs %}{% if not day %}Tap a date to check it.
-{% elif booked %}<span class="swap"><b>{{ day|bs }} ({{ day|ad }}) is booked.</b> Pick another day, or message us about a second crew.</span>
+{% elif state == 'full' %}<span class="swap"><b>{{ day|bs }} ({{ day|ad }}) is fully booked.</b> Pick another day, or message us about a second crew.</span>
+{% elif state == 'limited' %}<span class="swap"><b>{{ day|bs }} ({{ day|ad }}): one event is booked, but we can still cover yours.</b> <button type="button" class="link" data-pick="{{ day|bs_iso }}">Request this date</button></span>
 {% else %}<span class="swap"><b>{{ day|bs }} ({{ day|ad }}) is free.</b> <button type="button" class="link" data-pick="{{ day|bs_iso }}">Request this date</button></span>{% endif %}

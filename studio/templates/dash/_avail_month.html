@@ -1,0 +1,13 @@
+<div id="amonth" class="swap">
+  <div class="cal-head">
+    <div><h2>{{ month_name }}</h2><small>{{ month_en }} · {{ ad_span }}</small></div>
+    <div class="steps">
+      <button type="button" aria-label="Previous month" hx-get="{% url 'availability' %}?y={{ prev.y }}&m={{ prev.m }}" hx-target="#amonth" hx-swap="outerHTML">‹</button>
+      <button type="button" aria-label="Next month" hx-get="{% url 'availability' %}?y={{ next.y }}&m={{ next.m }}" hx-target="#amonth" hx-swap="outerHTML">›</button>
+    </div>
+  </div>
+  <div class="amonth">
+    {% for d in day_names %}<span class="dn">{{ d }}</span>{% endfor %}
+    {% for week in weeks %}{% for c in week %}{% if c.in_month %}{% include "dash/_avail_cell.html" %}{% else %}<div class="aday out"></div>{% endif %}{% endfor %}{% endfor %}
+  </div>
+</div>

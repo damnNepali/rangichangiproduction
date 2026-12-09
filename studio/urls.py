@@ -26,6 +26,9 @@ urlpatterns = [
     path("studio/", d.overview, name="overview"),
     path("studio/calendar/", d.calendar_partial, name="dash_calendar"),
 
+    path("studio/availability/", d.availability, name="availability"),
+    path("studio/availability/set/", d.availability_set, name="availability_set"),
+
     path("studio/bookings/", d.bookings, name="bookings"),
     path("studio/bookings/new/", d.booking_edit, name="booking_new"),
     path("studio/bookings/conflict/", d.booking_conflict, name="booking_conflict"),

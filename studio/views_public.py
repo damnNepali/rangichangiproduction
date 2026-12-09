@@ -8,6 +8,7 @@ from django.views.decorators.http import require_POST
 
 from . import bs as B
 from . import cal
+from .availability import day_states
 from .forms import EnquiryForm
 from .models import Booking, GalleryImage, Invitation, Package, SiteAsset
 
@@ -67,13 +68,6 @@ MOMENTS = ["g01.webp", "g05.webp", "g03.webp", "g10.webp", "g06.webp", "g18.webp
            "g11.webp", "g19.webp", "g20.webp", "story-3.webp"]
 
 
-def _booked_dates(start, end):
-    counts = Counter(Booking.objects.filter(
-        event_date__range=(start, end), status__in=["confirmed", "completed"],
-    ).values_list("event_date", flat=True))
-    return {d for d, n in counts.items() if n >= settings.MAX_EVENTS_PER_DAY}
-
-
 def _calendar(request):
     from . import bs as B
     today = timezone.localdate()
@@ -82,10 +76,11 @@ def _calendar(request):
     if (year, month) < (now.year, now.month):
         year, month = now.year, now.month
     ctx = cal.month_context(year, month, today, {})
-    booked = _booked_dates(ctx["first_ad"], ctx["last_ad"])
+    states = day_states(ctx["first_ad"], ctx["last_ad"])
     for week in ctx["weeks"]:
         for cell in week:
-            cell["booked"] = cell.get("date") in booked
+            cell["state"] = states.get(cell.get("date"), "")
+            cell["booked"] = cell["state"] == "full"
     return ctx
 
 
@@ -170,7 +165,8 @@ def day_partial(request):
         day = datetime.date.fromisoformat(request.GET.get("d", ""))
     except ValueError:
         return render(request, "public/_day.html", {"day": None})
-    return render(request, "public/_day.html", {"day": day, "booked": day in _booked_dates(day, day)})
+    state = day_states(day, day).get(day, "")
+    return render(request, "public/_day.html", {"day": day, "state": state, "booked": state == "full"})
 
 
 @require_POST

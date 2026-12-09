@@ -447,3 +447,20 @@ class QuotationItem(models.Model):
     @property
     def amount(self):
         return 0 if self.complimentary else self.quantity * self.rate
+
+
+class DayStatus(models.Model):
+    """A date the studio marked by hand in Studio → Availability. It wins over what bookings say."""
+    FULL, LIMITED, FREE = "full", "limited", "free"
+    STATUS = [(FULL, "Fully booked"), (LIMITED, "1 booked, can take more"), (FREE, "Free")]
+    date = models.DateField(unique=True)
+    status = models.CharField(max_length=10, choices=STATUS)
+    note = models.CharField(max_length=120, blank=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["date"]
+        verbose_name_plural = "day statuses"
+
+    def __str__(self):
+        return f"{self.date}: {self.get_status_display()}"
