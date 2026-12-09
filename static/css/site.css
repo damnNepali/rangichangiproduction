@@ -209,6 +209,12 @@ section.soft{background:var(--soft)}
 .key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--ink)}
 .key i.b{background:var(--red)}
 .key i.l{background:#e09a1a}
+.key i.p{background:#fff;box-shadow:inset 0 0 0 2px #d4a90c}
+.key i.r{background:#7d4bd1}
+.grid7 button.rs{color:#6a35c4;background:#f1eafc}
+.grid7 button.rs.on{background:#7d4bd1;color:#fff}
+.grid7 button.pd{box-shadow:inset 0 0 0 1.5px #d4a90c;color:#8a6d00}
+.grid7 button.pd.on{background:#d4a90c;color:#fff}
 .grid7 button.lt{position:relative;color:#b8740a}
 .grid7 button.lt::after{content:"";position:absolute;left:50%;bottom:9%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e09a1a}
 .grid7 button.lt.on{background:#e09a1a;color:#fff}

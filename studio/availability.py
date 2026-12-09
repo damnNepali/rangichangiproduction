@@ -1,4 +1,4 @@
-"""What the website calendar shows for each date: "full", "limited" or nothing (free).
+"""What the website calendar shows for each date: "full", "limited", "reserved", "pending" or nothing (free).
 
 A date marked by hand in Studio → Availability always wins. Otherwise confirmed bookings decide:
 MAX_EVENTS_PER_DAY or more is full, fewer than that (but at least one) is limited.

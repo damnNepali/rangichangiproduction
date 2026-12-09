@@ -451,8 +451,9 @@ class QuotationItem(models.Model):
 
 class DayStatus(models.Model):
     """A date the studio marked by hand in Studio → Availability. It wins over what bookings say."""
-    FULL, LIMITED, FREE = "full", "limited", "free"
-    STATUS = [(FULL, "Fully booked"), (LIMITED, "1 booked, can take more"), (FREE, "Free")]
+    FULL, LIMITED, RESERVED, PENDING, FREE = "full", "limited", "reserved", "pending", "free"
+    STATUS = [(FULL, "Booked"), (LIMITED, "Partly booked (can take more)"), (RESERVED, "Reserved"),
+              (PENDING, "Pending"), (FREE, "Available")]
     date = models.DateField(unique=True)
     status = models.CharField(max_length=10, choices=STATUS)
     note = models.CharField(max_length=120, blank=True)

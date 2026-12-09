@@ -53,6 +53,8 @@ def overview(request):
         "balance_due": (due["total"] or 0) - (due["advance"] or 0),
         "enquiries": Booking.objects.filter(status="enquiry").order_by("-created")[:8],
         "upcoming": live.filter(event_date__gte=today)[:6],
+        "modes": AVAIL_MODES,
+        "av": _avail_month(request),
         **_calendar(request),
     })
 
@@ -314,7 +316,8 @@ def gallery_delete(request, pk):
 
 # ---------- Availability (what the website calendar shows) ----------
 
-AVAIL_MODES = [("full", "Fully booked"), ("limited", "1 booked, can take more"), ("free", "Free"), ("auto", "Automatic")]
+AVAIL_MODES = [("full", "Booked"), ("limited", "Partly booked"), ("reserved", "Reserved"), ("pending", "Pending"),
+               ("free", "Available"), ("auto", "Clear mark")]
 
 
 def _avail_cell(day, today, states, manual, counts):
@@ -343,11 +346,11 @@ def _avail_month(request):
 @login_required
 def availability(request):
     from .models import DayStatus
-    ctx = _avail_month(request)
+    av = _avail_month(request)
     if _hx(request):
-        return render(request, "dash/_avail_month.html", ctx)
+        return render(request, "dash/_avail_month.html", {"av": av})
     marked = DayStatus.objects.filter(date__gte=timezone.localdate()).exclude(status=DayStatus.FREE)[:40]
-    return render(request, "dash/availability.html", {"nav": "availability", "modes": AVAIL_MODES, "marked": marked, **ctx})
+    return render(request, "dash/availability.html", {"nav": "availability", "modes": AVAIL_MODES, "marked": marked, "av": av})
 
 
 @login_required

@@ -14,9 +14,15 @@
 </section>
 
 <div class="split">
-  <section class="card rise" style="--d:120ms">
+  <div class="stack">
+  <section class="card rise" id="dates" style="--d:120ms">
+    <div class="row between"><div><h2>Date status</h2><p class="mute small">Choose a status, then tap dates. The website calendar updates straight away.</p></div><a class="btn tiny" href="{% url 'availability' %}">Marked dates list</a></div>
+    {% include "dash/_avail_picker.html" %}
+  </section>
+  <section class="card rise" style="--d:150ms">
     {% include "dash/_calendar.html" %}
   </section>
+  </div>
 
   <div class="stack">
     <section class="card rise" style="--d:180ms">

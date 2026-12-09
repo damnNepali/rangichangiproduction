@@ -1,0 +1,5 @@
+<div class="amodes" role="radiogroup" aria-label="What to mark">
+  {% for v, label in modes %}<label class="amode {{ v }}"><input type="radio" name="mode" value="{{ v }}" {% if forloop.first %}checked{% endif %}><i></i><span>{{ label }}</span></label>{% endfor %}
+</div>
+<p class="mute small ahelp"><b>Booked</b>: no more events · <b>Partly booked</b>: one event, can take more · <b>Reserved</b>: held for a client · <b>Pending</b>: waiting for confirmation · <b>Available</b>: open, even if it has a booking · <b>Clear mark</b>: confirmed bookings decide again.</p>
+{% include "dash/_avail_month.html" %}

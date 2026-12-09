@@ -8,11 +8,7 @@
 
 <section class="card rise" style="--d:60ms">
   <p class="mute small">1. Choose what to mark &nbsp;·&nbsp; 2. Tap the dates. Each tap saves straight away.</p>
-  <div class="amodes" role="radiogroup" aria-label="What to mark">
-    {% for v, label in modes %}<label class="amode {{ v }}"><input type="radio" name="mode" value="{{ v }}" {% if forloop.first %}checked{% endif %}><i></i><span>{{ label }}</span></label>{% endfor %}
-  </div>
-  <p class="mute small ahelp"><b>Free</b> shows a date as open even if it has a booking. <b>Automatic</b> removes your mark, so confirmed bookings decide again.</p>
-  {% include "dash/_avail_month.html" %}
+  {% include "dash/_avail_picker.html" %}
 </section>
 
 <section class="card rise" style="--d:120ms">
