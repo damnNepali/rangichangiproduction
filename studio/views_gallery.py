@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.templatetags.static import static
 from django.views.decorators.http import require_POST
 
 from .forms import GalleryForm, PhotoEditForm, VideoForm
@@ -12,17 +13,59 @@ from .models import EVENT_TYPES, GalleryImage, GalleryVideo
 
 # ---------- Public gallery page: /gallery/ ----------
 
+# Shown until photos are uploaded in Studio → Gallery. Files live in static/img/home/.
+STARTER_PHOTOS = [
+    ("hero-1", "wedding", "Wedding smiles"), ("g04", "prewedding", "Golden hour"), ("svc-haldi", "haldi", "Haldi colours"),
+    ("g09", "wedding", "Varmala"), ("g02", "prewedding", "Forehead kiss"), ("svc-pasni", "pasni", "First rice"),
+    ("hero-2", "wedding", "The bride"), ("g07", "haldi", "Haldi splash"), ("svc-reception", "reception", "Reception"),
+    ("g01", "wedding", "Bride entry"), ("g10", "prewedding", "In the woods"), ("g14", "pasni", "Pasni blessings"),
+    ("svc-wedding", "wedding", "Wedding stage"), ("g03", "prewedding", "Hearts"), ("g17", "haldi", "Haldi laughter"),
+    ("hero-3", "wedding", "Garlands"), ("g16", "reception", "Arrival"), ("g06", "prewedding", "Close"),
+    ("g05", "wedding", "Tika"), ("hero-4", "haldi", "Mehendi day"), ("g08", "prewedding", "Garden walk"),
+    ("g12", "wedding", "Hands and garlands"), ("story-1", "prewedding", "Embrace"), ("g13", "wedding", "Bride joy"),
+    ("g11", "prewedding", "Rainy day"), ("g18", "prewedding", "The proposal"), ("hero-5", "wedding", "Together"),
+    ("svc-prewedding", "prewedding", "Forehead touch"), ("g19", "wedding", "Varmala moment"), ("story-3", "prewedding", "Twirl"),
+    ("svc-engagement", "engagement", "Hands held"), ("g20", "prewedding", "Portrait"), ("story-2", "engagement", "Rings"),
+    ("g15", "other", "Portrait"), ("cta", "wedding", "Laughter"),
+    ("ig/p-dtssoiwdido", "bratabandha", "Bratabandha"), ("ig/p-drv36ezau4-", "corporate", "Seminar"),
+    ("ig/p-dszrmxrabld", "corporate", "Cultural night"), ("ig/reel-dvjabwkdgkp", "corporate", "Brand shoot, behind the scenes"),
+    ("ig/p-dydwxwmgx6q", "wedding", "Heritage bride"), ("ig/p-dxhaddpgtby", "pasni", "Pasni family"),
+    ("ig/p-dx8s5q6guxg", "prewedding", "By the pond"), ("ig/p-dwucpzudhwb", "wedding", "Bridal portrait"),
+    ("ig/p-drmc15sjpdf", "wedding", "Couple portrait"), ("ig/p-drmchzpjfqn", "wedding", "The bride"),
+    ("ig/p-drmehhbdg3v", "reception", "Groom portrait"), ("ig/p-drnbfoeazee", "reception", "Reception look"),
+    ("ig/p-dv5vwv2afew", "wedding", "Bride in red"), ("ig/p-dv5nkcugeqm", "haldi", "Haldi sisters"),
+    ("ig/p-dubuvhmas3p", "pasni", "Pasni"), ("ig/p-dsrfdycashj", "engagement", "The proposal"),
+    ("ig/p-dtf96txgf7r", "wedding", "Together"), ("ig/p-dvqevtwgwcm", "other", "Little guest"),
+    ("ig/p-drm4fd6jaaw", "other", "Studio portrait"), ("ig/p-dvo1blme8hw", "wedding", "Stairway"),
+    ("ig/p-dsh-oioe-1r", "wedding", "Ceremony"),
+]
+STARTER_LABELS = {"wedding": "Wedding", "prewedding": "Pre-wedding", "haldi": "Haldi & Mehendi", "pasni": "Pasni",
+                  "reception": "Reception", "engagement": "Engagement", "bratabandha": "Bratabandha",
+                  "corporate": "Corporate & events", "other": "Portraits"}
+
+
+def _starter():
+    photos = [{"url": static(f"img/{f if '/' in f else 'home/' + f}.webp"), "title": t, "label": STARTER_LABELS[c], "cat": c}
+              for f, c, t in STARTER_PHOTOS]
+    cats = list(dict.fromkeys((p["cat"], p["label"]) for p in photos))
+    return photos, cats
+
+
 def gallery_page(request):
     tab = "videos" if request.GET.get("tab") == "videos" else "photos"
     photos = GalleryImage.objects.all()
     used = dict(EVENT_TYPES)
     photo_cats = [(k, used[k]) for k in dict.fromkeys(photos.values_list("category", flat=True))]
     videos = GalleryVideo.objects.all()
-    first = [{"url": g.image.url, "title": g.title or g.get_category_display(), "label": g.get_category_display()}
+    first = [{"url": g.image.url, "title": g.title or g.get_category_display(), "label": g.get_category_display(), "cat": g.category}
              for g in photos[:24]]
+    starter = not first
+    if starter:
+        first, photo_cats = _starter()
     return render(request, "public/gallery.html", {
-        "tab": tab, "photos": first, "more": photos.count() > 24, "next_page": 2, "cat": "",
-        "cats": photo_cats, "videos": videos, "photo_count": photos.count(), "video_count": videos.count()})
+        "tab": tab, "photos": first, "more": not starter and photos.count() > 24, "next_page": 2, "cat": "",
+        "cats": photo_cats, "videos": videos, "photo_count": len(first) if starter else photos.count(),
+        "video_count": videos.count() or 1, "starter": starter, "head_img": first[0]["url"]})
 
 
 # ---------- Studio: manage photos and videos ----------

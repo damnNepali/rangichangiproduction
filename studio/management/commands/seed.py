@@ -6,12 +6,18 @@ from django.utils import timezone
 from studio.models import Booking, Invitation, InvitationEvent, Invoice, InvoiceItem, Package
 
 PACKAGES = [
-    ("event", "Sagun", "Pasni, bratabandha or engagement", 25000, "half day",
-     "1 photographer, 1 videographer\n150 edited photos\n3-minute highlight film\n1 reel for social"),
-    ("event", "Bibaha", "The wedding day", 85000, "full day",
-     "2 photographers, 2 videographers\n400 edited photos\nCinematic film and full ceremony cut\nDrone at the venue\n3 reels"),
-    ("event", "Mahotsav", "Mehendi, haldi, wedding and reception", 180000, "4 events",
-     "Full crew on every day\nPhoto album, 40 pages\nTeaser, film and reception highlight\nDrone and same-day reel\nPre-wedding shoot"),
+    ("event", "Wedding", "The wedding day", 40000, "1 day",
+     "2 cameramen (photo and video)\n1 high-quality Karizma album\nAll photos and videos in Google Drive"),
+    ("event", "Reception", "Stage, guests and the party", 25000, "1 day",
+     "2 cameramen (photo and video)\nAll photos and videos in Google Drive"),
+    ("event", "Haldi & Mehendi", "Colour, music and close family", 25000, "1 day",
+     "2 cameramen (photo and video)\nDrone shots included\nAll photos and videos in Google Drive"),
+    ("event", "Pasni", "Baby's first rice ceremony", 25000, "1 day",
+     "2 cameramen (photo and video)\nKarizma album included\nAll photos and videos in Google Drive"),
+    ("event", "Full Wedding: One Side", "Haldi & mehendi, wedding and reception", 90000, "3 days",
+     "Haldi & mehendi, wedding and reception\n2 cameramen on every day\nAll photos and videos in Google Drive"),
+    ("event", "Full Wedding: Both Sides", "Bride's and groom's families, all 3 days", 130000, "3 days",
+     "Haldi & mehendi, wedding and reception\n4 cameramen, 2 for each side\n2 Karizma albums\nAll photos and videos in Google Drive"),
     ("business", "Product Shoot", "Catalogue and ad-ready photos", 15000, "per session",
      "Up to 20 products\nStudio lighting and styling\n5 edited photos per product\nSized for web and Instagram"),
     ("business", "Reels Monthly", "A steady feed without the effort", 30000, "per month",
@@ -34,7 +40,7 @@ class Command(BaseCommand):
             self.stdout.write("Starter packages created. Change names and prices in Studio → Packages.")
         if demo and not Booking.objects.exists():
             today, t = timezone.localdate(), datetime.time
-            wedding = Package.objects.filter(name="Bibaha").first()
+            wedding = Package.objects.filter(name="Wedding").first()
             rows = [
                 ("Sample: Aarav & Sita", "9800000001", "Wedding of Aarav and Sita", "wedding", 3, "Hotel in Lazimpat", wedding, 85000, 30000, "confirmed"),
                 ("Sample: Karki family", "9800000002", "Bratabandha of Ayush", "bratabandha", 9, "Pashupati area", None, 28000, 10000, "confirmed"),

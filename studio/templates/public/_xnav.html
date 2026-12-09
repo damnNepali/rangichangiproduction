@@ -1,0 +1,34 @@
+{% load static %}<header class="xnav" id="nav">
+  <a class="xmark" href="{% url 'home' %}" aria-label="{{ studio.name }} home"><img src="{% static 'img/logo-dark.png' %}" alt="{{ studio.name }}"></a>
+  <nav aria-label="Main">
+    <ul class="xlinks">
+      <li><a href="{% url 'home' %}#services">Services</a></li>
+      <li><a href="{% url 'home' %}#work">Work</a></li>
+      <li><a href="{% url 'home' %}#reels">Reels</a></li>
+      <li><a href="{% url 'home' %}#invitation">Invitations</a></li>
+      <li><a href="{% url 'home' %}#packages">Packages</a></li>
+      <li><a href="{% url 'gallery' %}">Gallery</a></li>
+      <li><a href="{% url 'home' %}#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="xbtn gold sm magnet" href="{% url 'home' %}#book"><span>Book a date</span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <ul>
+    <li style="--i:0"><a href="{% url 'home' %}#services">Services</a></li>
+    <li style="--i:1"><a href="{% url 'home' %}#work">Work</a></li>
+    <li style="--i:2"><a href="{% url 'home' %}#reels">Reels</a></li>
+    <li style="--i:3"><a href="{% url 'home' %}#invitation">Invitations</a></li>
+    <li style="--i:4"><a href="{% url 'home' %}#packages">Packages</a></li>
+    <li style="--i:5"><a href="{% url 'gallery' %}">Gallery</a></li>
+    <li style="--i:6"><a href="{% url 'home' %}#book">Book a date</a></li>
+  </ul>
+  <div class="menu-foot" style="--i:7">
+    <a href="tel:+977{{ studio.phone }}">{{ studio.phone }}</a>
+    <a href="https://www.instagram.com/{{ studio.instagram }}/" target="_blank" rel="noopener">Instagram ›</a>
+    <a href="https://wa.me/{{ studio.whatsapp }}" target="_blank" rel="noopener">WhatsApp ›</a>
+  </div>
+</div>
+

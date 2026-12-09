@@ -4,174 +4,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ studio.name }} | Wedding Photography & Cinematography in Kathmandu</title>
-<meta name="description" content="Wedding, engagement, bratabandha and pasni photography and films, plus product shoots, business ads, reels and social media management. {{ studio.address }}. Call {{ studio.phone }}.">
+<meta name="description" content="Professional photographers and videographers in Putalisadak, Kathmandu since 2022, 420+ events covered. Wedding, reception, haldi & mehendi and pasni from Rs 25,000, plus corporate shoots, business ads and reels. {{ studio.address }}. Call {{ studio.phone }}.">
 <link rel="canonical" href="https://{{ studio.site }}/">
 <meta property="og:title" content="{{ studio.name }}">
 <meta property="og:description" content="Photography and films for weddings, ceremonies and brands in Kathmandu.">
 <meta property="og:url" content="https://{{ studio.site }}/">
-<meta property="og:image" content="https://{{ studio.site }}{% static 'img/logo.png' %}">
-<meta name="theme-color" content="#ffffff">
+<meta property="og:image" content="https://{{ studio.site }}{% static 'img/home/hero-1.webp' %}">
+<meta name="theme-color" content="#0d0b09">
 <link rel="icon" href="{% static 'img/logo.png' %}">
+<link rel="preload" as="image" href="{% static 'img/home/hero-1.webp' %}" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap">
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"{{ studio.name }}","telephone":"+977{{ studio.phone }}","url":"https://{{ studio.site }}/","address":{"@type":"PostalAddress","streetAddress":"Ramshahpath, Putalisadak","addressLocality":"Kathmandu","addressCountry":"NP"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"{{ studio.name }}","telephone":"+977{{ studio.phone }}","url":"https://{{ studio.site }}/","image":"https://{{ studio.site }}{% static 'img/home/hero-1.webp' %}","priceRange":"Rs 25,000 - Rs 1,30,000","address":{"@type":"PostalAddress","streetAddress":"Ramshahpath, Putalisadak","addressLocality":"Kathmandu","addressCountry":"NP"}}
 </script>
 </head>
-<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body class="hx" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 
-{# The drone lives above the page and is flown by scroll #}
-<div class="sky" aria-hidden="true">
-  <div class="drone" id="drone">
-    {% if assets.drone %}<img src="{{ assets.drone.file.url }}" alt="">{% else %}
-    <svg viewBox="0 0 160 74" class="kit">
-      <ellipse class="prop" cx="28" cy="12" rx="27" ry="3"/><ellipse class="prop" cx="132" cy="12" rx="27" ry="3"/>
-      <path d="M28 14v10M132 14v10M28 24h104" fill="none"/>
-      <rect x="54" y="16" width="52" height="20" rx="10"/>
-      <path d="M62 36l-8 22M98 36l8 22M46 58h16M98 58h16" fill="none"/>
-      <rect x="71" y="38" width="18" height="15" rx="4"/><circle cx="80" cy="46" r="4"/>
-      <circle class="led" cx="62" cy="26" r="2.4"/>
-    </svg>{% endif %}
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <img src="{% static 'img/logo-dark.png' %}" alt="">
+    <p class="loader-name">Every story, beautifully framed</p>
+    <div class="loader-bar"><i></i></div>
   </div>
 </div>
-<img class="peek" id="peek" alt="" hidden>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
-<nav class="nav" id="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="{{ studio.name }} home"><img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}"></a>
-    <ul>
-      <li><a href="{% url 'gallery' %}">Gallery</a></li>
-      <li><a href="#events">Weddings &amp; events</a></li>
-            <li><a href="#business">Business</a></li>
-      <li><a href="#packages">Packages</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="btn btn-fill sm" href="#book">Book a date</a>
-  </div>
-</nav>
+{% include "public/_xnav.html" %}
 
 <main id="top">
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow" data-h style="--i:0">Photography · Cinematography · Kathmandu</p>
-    <h1 id="h1" data-h style="--i:1">Every story, <em class="lux">beautifully</em> framed.</h1>
-    <div class="orn" data-h style="--i:2"><span></span><i></i><span></span></div>
-    <p class="lede" data-h style="--i:3">Weddings, family ceremonies and brands, filmed and photographed by one crew from Putalisadak.</p>
-    <div class="cta" data-h style="--i:4">
-      <a class="btn btn-fill magnet" href="#book">Book your date</a>
-      <a class="more" href="#packages">View packages <span aria-hidden="true">›</span></a>
+
+<!-- HERO -->
+<section class="xhero" id="hero">
+  <div class="slides" id="slides">
+    {% for s in hero_slides %}<figure class="slide{% if forloop.first %} on{% endif %}"><img src="{% static 'img/home/'|add:s.src %}" alt="{{ s.label }} by {{ studio.name }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></figure>{% endfor %}
+  </div>
+  <div class="xhero-shade"></div>
+  <div class="xhero-copy" id="heroCopy">
+    <p class="kicker anim" style="--i:0"><span class="dot"></span>Photography · Cinematography<span class="k-city"> · Kathmandu</span></p>
+    <h1 class="xh1">
+      <span class="line"><span class="anim" style="--i:1">Every story,</span></span>
+      <span class="line"><span class="anim serif" style="--i:2">beautifully</span> <span class="anim" style="--i:3">framed.</span></span>
+    </h1>
+    <p class="xlede anim" style="--i:4">Weddings, receptions, haldi, pasni and brands, filmed and photographed by one crew from Putalisadak.</p>
+    <div class="xcta anim" style="--i:5">
+      <a class="xbtn gold magnet" href="#book"><span>Check your date</span></a>
+      <a class="xbtn ghost magnet" href="#packages"><span>See packages</span></a>
     </div>
-    <div class="fan" id="fan" aria-hidden="true">
-      {% for f in fan %}<figure class="fan-card{% if not f.url %} empty{% endif %}" style="--i:{{ forloop.counter0 }}">{% if f.url %}<img src="{{ f.url }}" alt="">{% else %}<span>{{ f.title }}</span>{% endif %}</figure>{% endfor %}
+  </div>
+  <div class="xhero-foot">
+    <ol class="dots" id="dots">
+      {% for s in hero_slides %}<li><button type="button" data-go="{{ forloop.counter0 }}"{% if forloop.first %} class="on"{% endif %} aria-label="Show {{ s.label }}"><i></i><span>{{ s.label }}</span></button></li>{% endfor %}
+    </ol>
+    <a class="scroll-cue" href="#intro" aria-label="Scroll down"><span></span></a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="xmarq" aria-hidden="true">
+  <div class="xmarq-row" id="marq">
+    {% for _ in "12" %}<span>Weddings</span><b>✦</b><span class="o">Reception</span><b>✦</b><span>Haldi &amp; Mehendi</span><b>✦</b><span class="o">Pasni</span><b>✦</b><span>Pre-wedding</span><b>✦</b><span class="o">Corporate</span><b>✦</b><span>Corporate reels</span><b>✦</b><span class="o">Product shoots</span><b>✦</b><span>Content creation</span><b>✦</b><span class="o">Music videos</span><b>✦</b>{% endfor %}
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="xintro" id="intro">
+  <div class="xwrap xintro-grid">
+    <div class="stack" aria-hidden="true">
+      <figure class="st st1" data-par="-60"><img src="{% static 'img/home/story-1.webp' %}" alt="" loading="lazy"></figure>
+      <figure class="st st2" data-par="40"><img src="{% static 'img/home/story-2.webp' %}" alt="" loading="lazy"></figure>
+      <figure class="st st3" data-par="-20"><img src="{% static 'img/home/story-3.webp' %}" alt="" loading="lazy"></figure>
+      <div class="badge-spin"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">RangiChangi Production · Since 2022 ·</textPath></text></svg><span>✦</span></div>
     </div>
+    <div class="xintro-copy">
+      <p class="kicker rv">About us · Since 2022</p>
+      <p class="lit" id="lit">We are an expert team of professional photographers and videographers based in Putalisadak, Kathmandu, capturing weddings, ceremonies and brands since 2022. More than 420 events covered, over 20 businesses growing with our content, and every photo and video delivered to your Google Drive.</p>
+      <div class="facts">
+        <div class="rv" style="--d:0ms"><b><span data-count="420">0</span>+</b><span>events covered</span></div>
+        <div class="rv" style="--d:120ms"><b><span data-count="2022" data-from="2000">2022</span></b><span>capturing stories since</span></div>
+        <div class="rv" style="--d:240ms"><b><span data-count="20">0</span>+</b><span>businesses growing with our content</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-{% if strip|length >= 4 %}<div class="strip" aria-hidden="true">
-  <div class="strip-row">{% for p in strip %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}{% for p in strip %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}</div>
-  <div class="strip-row rev">{% for p in strip reversed %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}{% for p in strip reversed %}<img src="{{ p.url }}" alt="" loading="lazy">{% endfor %}</div>
-</div>{% else %}<div class="marquee" aria-hidden="true"><div>
-  {% for _ in "12" %}<span>Weddings</span><i></i><span>Bratabandha</span><i></i><span>Pasni</span><i></i><span>Haldi &amp; Mehendi</span><i></i><span>Reels</span><i></i><span>Product shoots</span><i></i><span>Business ads</span><i></i><span>Drone</span><i></i><span>Documentary</span><i></i><span>Live coverage</span><i></i>{% endfor %}
-</div></div>{% endif %}
-
-<section class="teaser" id="work">
-  <div class="wrap teaser-in">
-    <div>
-      <p class="eyebrow" data-reveal>Gallery</p>
-      <h2 class="h2" data-reveal data-split>Photos and films from <em class="lux">real days.</em></h2>
-      <a class="btn btn-fill magnet" href="{% url 'gallery' %}" data-reveal>Open the full gallery</a>
+<!-- SERVICES -->
+<section class="xsvc" id="services">
+  <div class="xwrap">
+    <div class="xhead">
+      <p class="kicker rv">What we shoot</p>
+      <h2 class="xh2 rv">Every ceremony, <em>every side of it.</em></h2>
     </div>
-    {% if assets.gimbal %}<img class="gimbal gimbal-img small" id="gimbal" src="{{ assets.gimbal.file.url }}" alt="Our camera on a gimbal">{% else %}
-    <svg class="gimbal kit small" id="gimbal" viewBox="0 0 220 290" aria-hidden="true">
-      <g class="rig">
-        <g class="head">
-          <path d="M160 72h28v78h-78" fill="none"/>
-          <rect x="58" y="38" width="104" height="68" rx="12"/>
-          <rect x="82" y="26" width="34" height="12" rx="3"/>
-          <circle cx="110" cy="72" r="24"/><circle cx="110" cy="72" r="12"/>
-          <circle cx="146" cy="50" r="3" class="rec"/>
-        </g>
-        <g class="handle">
-          <rect x="97" y="150" width="26" height="126" rx="13"/>
-          <circle cx="110" cy="150" r="10"/>
-          <circle cx="110" cy="186" r="5"/><path d="M104 204h12" fill="none"/>
-        </g>
-      </g>
-    </svg>{% endif %}
-  </div>
-  {% if strip %}<a class="teaser-row" href="{% url 'gallery' %}" aria-label="Open the gallery">{% for p in strip|slice:":6" %}<img src="{{ p.url }}" alt="" loading="lazy" style="--i:{{ forloop.counter0 }}">{% endfor %}</a>{% endif %}
-</section>
-
-<section class="events" id="events">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow" data-reveal>Weddings &amp; events</p>
-      <h2 class="h2" data-reveal data-split>Every ceremony, from the ground <em class="lux">and the air.</em></h2>
-      <p class="lede" data-reveal>Photo, cinematic film, same-week reels and drone, shot by one crew that knows the order of the day.</p>
+    <div class="svc-grid">
+      <ul class="svc-list" id="svcList">
+        {% for s in services %}<li class="rv{% if forloop.first %} on{% endif %}" style="--d:{{ forloop.counter0 }}0ms" data-i="{{ forloop.counter0 }}">
+          <a href="#book" class="svc-row" data-type="{{ s.key }}">
+            <span class="num">{{ forloop.counter|stringformat:"02d" }}</span>
+            <span class="svc-t"><b>{{ s.name }}</b><small>{{ s.text }}</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <img class="svc-m" src="{% static 'img/'|add:s.img %}" alt="{{ s.name }}" loading="lazy">
+        </li>{% endfor %}
+      </ul>
+      <div class="svc-view" aria-hidden="true">
+        {% for s in services %}<figure class="{% if forloop.first %}on{% endif %}"><img src="{% static 'img/'|add:s.img %}" alt="" loading="lazy"><figcaption>{{ s.name }}</figcaption></figure>{% endfor %}
+      </div>
     </div>
-    <ul class="rows">
-      {% for e in events %}<li data-reveal{% if e.img %} data-img="{{ e.img }}"{% endif %}><span class="thumb">{% if e.img %}<img src="{{ e.img }}" alt="" loading="lazy">{% endif %}</span><h3>{{ e.name }}</h3><p>{{ e.text }}</p><a class="row-cta" href="#book" data-type="{{ e.key }}" aria-label="Book {{ e.name }}">Book ›</a></li>
-      {% endfor %}
-    </ul>
+    <p class="also rv">Also: <span>Music videos</span><span>Birthdays</span><span>Drone shoots</span><span>Live streaming</span><span>Documentary</span><span>Websites</span></p>
   </div>
 </section>
 
-{% if gallery %}<section class="gal" id="gallery">
-  <div class="gal-pin">
-    <div class="wrap gal-head"><p class="eyebrow">Recent work</p><h2 class="h2">Featured <em class="lux">stories.</em></h2></div>
-    <div class="gal-track" id="galTrack">
-      {% for g in gallery %}<figure class="shot{% if not g.url %} empty{% endif %}">
-        {% if g.url %}<img src="{{ g.url }}" alt="{{ g.title }}" loading="lazy">{% endif %}
-        <figcaption><b>{{ g.title }}</b><span>{{ g.label }}</span></figcaption>
+<!-- FEATURED STORIES: vertical scroll becomes sideways travel -->
+<section class="xstories" id="work">
+  <div class="xstories-pin">
+    <div class="xwrap xstories-head">
+      <div><p class="kicker">Featured work</p><h2 class="xh2">Real days, <em>real people.</em></h2></div>
+      <a class="xbtn line magnet" href="{% url 'gallery' %}"><span>Full gallery</span></a>
+    </div>
+    <div class="xtrack" id="track">
+      {% for s in stories %}<figure class="card" data-full="{% static 'img/home/'|add:s.src %}" data-cap="{{ s.title }} · {{ s.label }}">
+        <div class="card-img"><img src="{% static 'img/home/'|add:s.src %}" alt="{{ s.title }}, {{ s.label }}" loading="lazy"></div>
+        <figcaption><span>{{ s.label }}</span><b>{{ s.title }}</b><i>{{ forloop.counter|stringformat:"02d" }}</i></figcaption>
       </figure>{% endfor %}
     </div>
   </div>
 </section>
 
-{% endif %}
-
-{% if assets.showreel %}<section class="film">
-  <div class="wrap"><p class="eyebrow" data-reveal>Showreel</p><h2 class="h2" data-reveal data-split>Watch our <em class="lux">work move.</em></h2>
-  <div class="reel has-media" id="reel">{% if assets.showreel.is_video %}<video src="{{ assets.showreel.file.url }}" autoplay muted playsinline loop></video>{% else %}<img src="{{ assets.showreel.file.url }}" alt="Showreel">{% endif %}</div></div>
-</section>{% endif %}
-
-<section class="light" id="light">
-  <div class="beam"></div>
-  <div class="wrap">
-    {% if assets.light %}<img class="lamp lamp-img" src="{{ assets.light.file.url }}" alt="Our studio light">{% else %}
-    <svg class="lamp kit" viewBox="0 0 200 320" aria-hidden="true">
-      <path d="M92 150v150M92 300l-40 16M92 300l40 16M92 300v16" fill="none"/>
-      <rect x="62" y="110" width="28" height="30" rx="5"/>
-      <path d="M88 112l58-48v122l-58-48z"/>
-      <rect class="face" x="146" y="62" width="9" height="126" rx="4"/>
-    </svg>{% endif %}
-    <div class="copy">
-      <p class="eyebrow">Studio &amp; lighting</p>
-      <h2 class="h2">Good light makes people <em class="lux">stop scrolling.</em></h2>
-      <p class="lede">Softboxes, strobes and a crew that knows where to put them. Your product, your food or your face, lit so it sells.</p>
+<!-- REELS + CORPORATE -->
+<section class="xreels" id="reels">
+  <div class="xwrap xreels-grid">
+    <div class="phone rv" aria-label="A wedding reel by {{ studio.name }}">
+      <div class="phone-in">
+        {% if assets.showreel and assets.showreel.is_video %}<video src="{{ assets.showreel.file.url }}" autoplay muted playsinline loop preload="metadata"></video>{% else %}<video src="{% static 'video/reel.mp4' %}" poster="{% static 'img/home/g09.webp' %}" autoplay muted playsinline loop preload="metadata"></video>{% endif %}
+        <div class="phone-ui"><span class="rec"></span>Reel</div>
+      </div>
+      <button class="sound" id="sound" type="button" aria-label="Turn sound on">♪ Sound</button>
+    </div>
+    <div class="xreels-copy">
+      <p class="kicker rv">For brands &amp; businesses</p>
+      <h2 class="xh2 rv">Content that <em>grows your brand.</em></h2>
+      <p class="xp rv">More than 20 businesses grow with our content. We plan it, shoot it, edit it and post it, so your page stays busy and your customers keep coming.</p>
+      <ul class="biz">
+        <li class="rv" style="--d:0ms"><b>Corporate reels</b><span>Short vertical films for brands, offices and launches</span></li>
+        <li class="rv" style="--d:70ms"><b>Product photoshoot</b><span>Studio lighting, clean catalogue shots and styled scenes</span></li>
+        <li class="rv" style="--d:140ms"><b>Events</b><span>Seminars, launches, cultural shows and concerts, with live streaming</span></li>
+        <li class="rv" style="--d:210ms"><b>Social media handling</b><span>Posting, captions, replies and boosted ads, every month</span></li>
+        <li class="rv" style="--d:280ms"><b>Content creation</b><span>Ideas, scripts, shoots and edits for Instagram, TikTok and Facebook</span></li>
+        <li class="rv" style="--d:350ms"><b>Wedding reels &amp; music videos</b><span>Cinematic cuts ready to post the same week</span></li>
+      </ul>
+      <a class="xbtn gold magnet rv" href="https://wa.me/{{ studio.whatsapp }}?text={{ 'Namaste, I would like to talk about reels / a business shoot.'|urlencode }}" target="_blank" rel="noopener"><span>Talk about your brand</span></a>
     </div>
   </div>
 </section>
 
-<section id="business">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal>For business</p>
-    <h2 class="h2" data-reveal data-split>Ads, reels and a feed that <em class="lux">brings customers.</em></h2>
-    <div class="tiles">
-      {% for t in tiles %}<div class="tile tilt{% if t.img %} photo{% endif %}" data-reveal style="--d:{{ t.delay }}ms">
-        {% if t.img %}<img src="{{ t.img }}" alt="" loading="lazy">{% endif %}<h3>{{ t.name }}</h3><p>{{ t.text }}</p>
-      </div>{% endfor %}
+<!-- ONLINE WEDDING INVITATION -->
+<section class="xinvite" id="invitation">
+  <div class="petals" aria-hidden="true">{% for _ in "123456789012" %}<i style="--n:{{ forloop.counter }}"></i>{% endfor %}</div>
+  <div class="xwrap xinvite-grid">
+    <div class="xinvite-copy">
+      <p class="kicker rv">Online wedding invitation</p>
+      <h2 class="xh2 rv">One link. <em>Every guest invited.</em></h2>
+      <p class="xp rv">A beautiful wedding card that opens on any phone. Send it on WhatsApp, Viber or Messenger. No printing, no waiting.</p>
+      <ul class="feat">
+        <li class="rv" style="--d:0ms"><i>✦</i><span><b>Nepali or Hindi with English</b>Your names, your families and your message</span></li>
+        <li class="rv" style="--d:70ms"><i>✦</i><span><b>Live countdown</b>To the big day, ticking on every guest's phone</span></li>
+        <li class="rv" style="--d:140ms"><i>✦</i><span><b>Every ceremony</b>Mehendi to reception, each with Google Maps and add-to-calendar</span></li>
+        <li class="rv" style="--d:210ms"><i>✦</i><span><b>Your photos and music</b>Pre-wedding photos and your song playing in the background</span></li>
+        <li class="rv" style="--d:280ms"><i>✦</i><span><b>RSVP and wishes</b>Guests reply and leave blessings; you see them all</span></li>
+      </ul>
+      <div class="xcta rv">
+        {% if invite_sample %}<a class="xbtn gold magnet" href="{% url 'invite' invite_sample.slug %}" target="_blank" rel="noopener"><span>Open a sample card ↗</span></a>{% endif %}
+        <a class="xbtn {% if invite_sample %}line{% else %}gold{% endif %} magnet" href="https://wa.me/{{ studio.whatsapp }}?text={{ 'Namaste, I would like an online wedding invitation card.'|urlencode }}" target="_blank" rel="noopener"><span>Order your card</span></a>
+      </div>
+    </div>
+    <a class="invite-card rv" {% if invite_sample %}href="{% url 'invite' invite_sample.slug %}" target="_blank" rel="noopener"{% else %}href="https://wa.me/{{ studio.whatsapp }}?text={{ 'Namaste, I would like an online wedding invitation card.'|urlencode }}" target="_blank" rel="noopener"{% endif %} aria-label="Open a sample wedding invitation">
+      <div class="ic-photo"><img src="{% static 'img/home/svc-prewedding.webp' %}" alt="" loading="lazy"></div>
+      <div class="ic-body">
+        <p class="ic-top">॥ शुभ विवाह ॥</p>
+        <p class="ic-names">{{ invite_sample.groom_name|default:"Aarav" }} <span>&amp;</span> {{ invite_sample.bride_name|default:"Sita" }}</p>
+        <p class="ic-np">{{ invite_sample.groom_name_np|default:"आरव" }} · {{ invite_sample.bride_name_np|default:"सीता" }}</p>
+        <p class="ic-date">Saturday · 11:00 AM</p>
+        <div class="ic-count" id="icCount"><span><b>32</b>days</span><span><b>08</b>hours</span><span><b>45</b>min</span><span><b>12</b>sec</span></div>
+        <span class="ic-btn">Will you join us?</span>
+      </div>
+      <span class="ic-link">{{ studio.site }}/{% if invite_sample %}{{ invite_sample.slug }}{% else %}groom-weds-bride{% endif %}/</span>
+    </a>
+  </div>
+</section>
+
+<!-- MOMENTS -->
+<section class="xmoments" id="moments">
+  <div class="xwrap">
+    <div class="xhead center">
+      <p class="kicker rv">Moments</p>
+      <h2 class="xh2 rv">Little things <em>you'll want to keep.</em></h2>
+    </div>
+    <div class="masonry">
+      {% for m in moments %}<figure class="mtile" style="--d:{{ forloop.counter0 }}" data-full="{% static 'img/home/'|add:m %}" data-cap="{{ studio.name }}"><img src="{% static 'img/home/'|add:m %}" alt="Photo by {{ studio.name }}" loading="lazy"></figure>{% endfor %}
+    </div>
+    <div class="center-btn rv"><a class="xbtn line magnet" href="{% url 'gallery' %}"><span>Open the full gallery</span></a></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="xig" id="instagram">
+  <div class="xwrap">
+    <div class="xhead row">
+      <div><p class="kicker rv">Instagram</p><h2 class="xh2 rv">Fresh from <em>@{{ studio.instagram }}</em></h2></div>
+      <a class="xbtn gold magnet rv" href="https://www.instagram.com/{{ studio.instagram }}/" target="_blank" rel="noopener"><span>Follow us on Instagram ↗</span></a>
+    </div>
+    <div class="ig-grid">
+      {% for p in instagram %}<a class="ig-tile rv" style="--d:{{ forloop.counter0 }}" href="{{ p.url }}" target="_blank" rel="noopener" aria-label="Open this {% if p.reel %}reel{% else %}post{% endif %} on Instagram">
+        <img src="{% static 'img/'|add:p.img %}" alt="Instagram {% if p.reel %}reel{% else %}post{% endif %} by {{ studio.name }}" loading="lazy">
+        {% if p.reel %}<span class="ig-reel" aria-hidden="true">▶</span>{% endif %}
+        <span class="ig-hover" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg></span>
+      </a>{% endfor %}
     </div>
   </div>
 </section>
 
-<section id="packages" class="soft">
-  <div class="wrap">
-    <div class="pk-head">
-      <div><p class="eyebrow" data-reveal>Packages</p><h2 class="h2" data-reveal>Pick a <em class="lux">starting point.</em></h2></div>
-      <div class="seg" role="tablist" aria-label="Package type" data-reveal>
+<!-- PACKAGES -->
+<section class="xpacks" id="packages">
+  <div class="xwrap">
+    <div class="xhead row">
+      <div><p class="kicker rv">Packages</p><h2 class="xh2 rv">Simple prices, <em>no surprises.</em></h2>
+      <p class="xp rv">Every package: photos and videos delivered in Google Drive.</p></div>
+      <div class="seg rv" role="tablist" aria-label="Package type">
         <button role="tab" aria-selected="true" hx-get="{% url 'packages_partial' 'event' %}" hx-target="#packs" hx-swap="outerHTML">Events</button>
         <button role="tab" aria-selected="false" hx-get="{% url 'packages_partial' 'business' %}" hx-target="#packs" hx-swap="outerHTML">Business</button>
       </div>
@@ -180,15 +241,16 @@
   </div>
 </section>
 
-<section class="book" id="book">
+<!-- BOOKING -->
+<section class="book xbook" id="book">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow" data-reveal>Book a date</p>
-      <h2 class="h2" data-reveal>Is your date <em class="lux">free?</em></h2>
-      <p class="lede" data-reveal>Tap a day to check it, then send your request. We call you back within a day to confirm details and the advance.</p>
-      <div data-reveal>{% include "public/_calendar.html" %}</div>
+      <p class="kicker rv">Book a date</p>
+      <h2 class="xh2 rv">Is your date <em>free?</em></h2>
+      <p class="lede rv">Tap a day to check it, then send your request. We call you back within a day to confirm details and the advance.</p>
+      <div class="rv">{% include "public/_calendar.html" %}</div>
     </div>
-    <div class="ask" data-reveal>
+    <div class="ask rv">
       <h3>Request your booking</h3>
       <p class="sub">No payment now. Your date is held once the advance is received.</p>
       {% include "public/_enquiry.html" %}
@@ -196,32 +258,33 @@
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal>Contact</p>
-    <h2 data-reveal>Tell us <em class="lux">the date.</em></h2>
-    <div class="info">
-      <div data-reveal><p class="eyebrow">Studio</p><strong>{{ studio.address }}</strong><a href="https://www.google.com/maps/search/?api=1&query=Ramshahpath+Putalisadak+Kathmandu" target="_blank" rel="noopener">Open in Google Maps ›</a></div>
-      <div data-reveal style="--d:80ms"><p class="eyebrow">Phone &amp; WhatsApp</p><strong>{{ studio.phone }}</strong><a href="tel:+977{{ studio.phone }}">Call now ›</a></div>
-      <div data-reveal style="--d:160ms"><p class="eyebrow">Web</p><strong>{{ studio.site }}</strong><a href="https://wa.me/{{ studio.whatsapp }}" target="_blank" rel="noopener">Message on WhatsApp ›</a></div>
+<!-- CONTACT -->
+<section class="xcontact" id="contact">
+  <div class="xcontact-bg" data-par="80"><img src="{% static 'img/home/cta.webp' %}" alt="" loading="lazy"></div>
+  <div class="xwrap">
+    <p class="kicker rv">Contact</p>
+    <h2 class="huge rv">Tell us <em>the date.</em></h2>
+    <div class="xcta rv"><a class="xbtn gold magnet" href="tel:+977{{ studio.phone }}"><span>Call {{ studio.phone }}</span></a><a class="xbtn ghost magnet" href="https://wa.me/{{ studio.whatsapp }}" target="_blank" rel="noopener"><span>WhatsApp us</span></a></div>
+    <div class="xinfo">
+      <div class="rv"><small>Studio</small><b>{{ studio.address }}</b><a href="https://www.google.com/maps/search/?api=1&query=Ramshahpath+Putalisadak+Kathmandu" target="_blank" rel="noopener">Open in Google Maps ›</a></div>
+      <div class="rv" style="--d:100ms"><small>Phone &amp; WhatsApp</small><b>{{ studio.phone }}</b><a href="tel:+977{{ studio.phone }}">Call now ›</a></div>
+      <div class="rv" style="--d:200ms"><small>Instagram</small><b>@{{ studio.instagram }}</b><a href="https://www.instagram.com/{{ studio.instagram }}/" target="_blank" rel="noopener">Follow us ›</a></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <img src="{% static 'img/logo.png' %}" alt="{{ studio.name }}">
-    <span>© {% now "Y" %} {{ studio.name }} · {{ studio.address }}</span>
-    <a href="{% url 'overview' %}">Studio login</a>
-  </div>
-</footer>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer">
+  <button class="lb-x" type="button" aria-label="Close">×</button>
+  <button class="lb-p" type="button" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="lb-n" type="button" aria-label="Next">›</button>
+  <p class="lb-cap"></p>
+</div>
 
-<a class="wa" href="https://wa.me/{{ studio.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.7-2c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.2 1.2-3.8-.3-.4a10.3 10.3 0 0 1-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.3 16 26.3zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
-</a>
+{% include "public/_xfoot.html" %}
 
 <script src="{% static 'js/htmx.min.js' %}"></script>
-<script src="{% static 'js/site.js' %}"></script>
+<script src="{% static 'js/home.js' %}"></script>
 </body>
 </html>

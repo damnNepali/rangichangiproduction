@@ -1,4 +1,4 @@
-{% for p in photos %}<button type="button" class="gph swap" data-full="{{ p.url }}" data-cap="{{ p.title }}" style="--d:{{ forloop.counter0 }}">
+{% for p in photos %}<button type="button" class="gph swap" data-cat="{{ p.cat }}" data-full="{{ p.url }}" data-cap="{{ p.title }}" style="--d:{{ forloop.counter0 }}">
   <img src="{{ p.url }}" alt="{{ p.title }}" loading="lazy">
   <span class="gcap"><b>{{ p.title }}</b><small>{{ p.label }}</small></span>
 </button>{% endfor %}

@@ -9,7 +9,7 @@ from django.views.decorators.http import require_POST
 from . import bs as B
 from . import cal
 from .forms import EnquiryForm
-from .models import Booking, GalleryImage, Package, SiteAsset
+from .models import Booking, GalleryImage, Invitation, Package, SiteAsset
 
 EVENT_ROWS = [
     ("wedding", "Wedding", "Full-day photo and cinematic film, from janti to bidai."),
@@ -31,6 +31,40 @@ BUSINESS_TILES = [
     ("documentary", "Documentary", "Stories of people, places and organisations."),
     ("live", "Drone & live", "Aerials for property and tourism, plus live streams."),
 ]
+
+
+# Curated photos for the homepage, kept in static/img/home/ (WebP, sized for the web).
+HERO_SLIDES = [
+    ("hero-1.webp", "Wedding"), ("hero-2.webp", "The bride"), ("hero-3.webp", "Varmala"),
+    ("hero-4.webp", "Haldi & Mehendi"), ("hero-5.webp", "Reception stage"),
+]
+SERVICES = [
+    ("wedding", "Wedding", "home/svc-wedding.webp", "Janti to bidai, every ritual in order. Photo and cinematic film from one crew."),
+    ("reception", "Reception", "home/svc-reception.webp", "The stage, the guests and the dance floor, with a highlight reel to share."),
+    ("haldi", "Haldi & Mehendi", "home/svc-haldi.webp", "Yellow, henna and laughter, shot close and candid. Drone included."),
+    ("pasni", "Pasni", "home/svc-pasni.webp", "Baby's first rice, the first outfit, and patient hands. Karizma album included."),
+    ("bratabandha", "Bratabandha", "ig/p-dtssoiwdido.webp", "Every ritual of the day covered in order, with family portraits."),
+    ("engagement", "Pre-wedding & engagement", "home/svc-prewedding.webp", "Outdoor shoots, save-the-date films and the ring ceremony."),
+    ("live", "Corporate & events", "ig/p-drv36ezau4-.webp", "Seminars, launches, cultural shows and concerts, with corporate reels and live streaming."),
+    ("ad", "Brands & content creation", "ig/reel-dvjabwkdgkp.webp", "Product photoshoots, corporate reels, social media handling and monthly content."),
+]
+STORIES = [
+    ("g09.webp", "Varmala", "Wedding"), ("g07.webp", "Haldi splash", "Haldi"), ("g04.webp", "Golden hour", "Pre-wedding"),
+    ("g14.webp", "First rice", "Pasni"), ("g02.webp", "Forehead kiss", "Pre-wedding"), ("g16.webp", "Arrival", "Reception"),
+    ("g17.webp", "Haldi smiles", "Haldi"), ("g13.webp", "Bride entry", "Wedding"),
+]
+# Latest Instagram posts shown on the homepage (photos saved in static/img/ig/).
+INSTAGRAM = [
+    ("p-dgdoqrmnwm5", "p/DgdOQRMnwm5", False), ("p-dgy65lrdnz-", "p/DgY65LrDNZ-", False),
+    ("reel-dzxa57ahe3d", "reel/DZxa57ahe3d", True), ("p-dydwxwmgx6q", "p/DYdwxwMgX6q", False),
+    ("p-dx8s5q6guxg", "p/DX8s5Q6gUXG", False), ("reel-dvjabwkdgkp", "reel/DVjABwKDGKp", True),
+    ("p-dxhaddpgtby", "p/DXhAddpgTbY", False), ("p-dwucpzudhwb", "p/DWUCpzuDHwB", False),
+    ("p-dszrmxrabld", "p/DSzrMxRAblD", False), ("p-dtssoiwdido", "p/DTSSoIWDIdO", False),
+    ("p-dv5vwv2afew", "p/DV5vWV2AfEw", False), ("p-dubuvhmas3p", "p/DUBUVhmAS3p", False),
+]
+
+MOMENTS = ["g01.webp", "g05.webp", "g03.webp", "g10.webp", "g06.webp", "g18.webp", "g08.webp", "g12.webp",
+           "g11.webp", "g19.webp", "g20.webp", "story-3.webp"]
 
 
 def _booked_dates(start, end):
@@ -97,6 +131,13 @@ def home(request):
         "fan": fan or [{"title": c, "url": ""} for c in ["Wedding", "Haldi", "Reception", "Pasni", "Product"]],
         "strip": [_photo(g) for g in all_photos[:16]],
         "packages": Package.objects.filter(category="event", is_active=True),
+        "hero_slides": [{"src": f, "label": l} for f, l in HERO_SLIDES],
+        "services": [{"key": k, "name": n, "img": f, "text": t} for k, n, f, t in SERVICES],
+        "instagram": [{"img": f"ig/{f}.webp", "url": f"https://www.instagram.com/{settings.STUDIO['instagram']}/{u}/", "reel": r}
+                      for f, u, r in INSTAGRAM],
+        "stories": [{"src": f, "title": t, "label": l} for f, t, l in STORIES],
+        "moments": MOMENTS,
+        "invite_sample": Invitation.objects.filter(slug=settings.INVITE_SAMPLE_SLUG, is_live=True).first(),
         "form": EnquiryForm(),
         **_calendar(request),
     })

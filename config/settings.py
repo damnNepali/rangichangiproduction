@@ -155,11 +155,15 @@ STUDIO = {
     "address": "Ramshahpath, Putalisadak, Kathmandu",
     "phone": "9700671603",
     "whatsapp": "9779700671603",
+    "instagram": "rangichangiproduction",
     "site": SITE_DOMAIN,
     "email": env("STUDIO_EMAIL"),  # booking alerts go here
     "pan": env("STUDIO_PAN"),      # shown on bills when filled in
     "bill_terms": "Advance is non-refundable. Balance is due on the day of the event.",
 }
+
+# The sample online invitation linked from the homepage (its web address, e.g. aarav-weds-sita).
+INVITE_SAMPLE_SLUG = env("INVITE_SAMPLE_SLUG", "aarav-weds-sita")
 
 # How many confirmed events one date can hold before the website shows it as booked.
 MAX_EVENTS_PER_DAY = int(env("MAX_EVENTS_PER_DAY", "1"))

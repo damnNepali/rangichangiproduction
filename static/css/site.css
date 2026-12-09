@@ -179,7 +179,7 @@ section.soft{background:var(--soft)}
 .pack h3{font-size:30px;letter-spacing:-.03em}
 .pack .for{color:var(--mute);font-size:15px;margin-top:6px}
 .price{font-size:36px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1;padding-block:14px;border-block:1px solid var(--line)}
-.price small{font:italic 500 17px var(--serif);color:var(--mute);letter-spacing:0;margin-left:8px}
+.price small{display:block;margin-top:8px;font:italic 500 17px var(--serif);color:var(--mute);letter-spacing:0;text-transform:lowercase}
 .pack ul{display:grid;gap:10px;font-size:15px;flex:1;align-content:start}
 .pack li{padding-left:22px;position:relative}
 .pack li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;rotate:45deg;border:1px solid var(--gold)}
